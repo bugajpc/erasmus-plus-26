@@ -1,0 +1,3658 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktyki zawodowe | Erasmus+ Grecja 2026 — ZZSP Zgierz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Nieblokujące ładowanie czcionek: strona działa natychmiast również offline na projektorze szkolnym -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  </noscript>
+  <style>
+    :root {
+      /* Oficjalna paleta Erasmus+ / UE oraz akcenty Grecji */
+      --eu-blue: #003399;
+      --eu-blue-dark: #00236b;
+      --eu-gold: #ffcc00;
+      --eu-gold-ink: #9a6b00;
+      --aegean-blue: #0284c7;
+      --aegean-soft: #e0f2fe;
+      --culture-teal: #0e7490;
+      --culture-teal-dark: #155e75;
+      --culture-soft: #ecfeff;
+      --culture-warm: #b45309;
+      --culture-warm-soft: #fef3c7;
+
+      --bg-page: #f1f5f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+
+      --nav-h: 64px;
+      --hud-h: 52px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 12px 32px -10px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(15, 23, 42, 0.05);
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--bg-page);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dostępność: ukrywanie wizualne z zachowaniem dla czytników ekranu oraz skip-link */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      z-index: 2000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--eu-blue);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 51, 153, 0.35);
+    }
+
+    :where(a:any-link, button, [tabindex]):focus-visible {
+      outline: 3px solid var(--eu-blue);
+      outline-offset: 3px;
+    }
+
+    .is-presenting :where(a:any-link, button, [tabindex]):focus-visible {
+      outline-color: var(--eu-gold);
+    }
+
+    /* ================= VIEW TRANSITIONS (directional-navigation-transitions) ================= */
+    ::view-transition-group(root) {
+      animation-duration: 0.26s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slide-to-left {
+      to {
+        transform: translateX(-100%);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes slide-from-right {
+      from {
+        transform: translateX(100%);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes slide-to-right {
+      to {
+        transform: translateX(100%);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes slide-from-left {
+      from {
+        transform: translateX(-100%);
+        opacity: 0.45;
+      }
+    }
+
+    html:active-view-transition-type(forward)::view-transition-old(root) {
+      animation-name: slide-to-left;
+    }
+
+    html:active-view-transition-type(forward)::view-transition-new(root) {
+      animation-name: slide-from-right;
+    }
+
+    html:active-view-transition-type(backward)::view-transition-old(root) {
+      animation-name: slide-to-right;
+    }
+
+    html:active-view-transition-type(backward)::view-transition-new(root) {
+      animation-name: slide-from-left;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(root) {
+        animation: none !important;
+      }
+    }
+
+    /* ================= NAVBAR (TRYB STRONY) ================= */
+    .site-header {
+      position: relative;
+      flex-shrink: 0;
+      height: var(--nav-h);
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(12px, 2.5vw, 32px);
+    }
+
+    body.is-presenting .site-header {
+      display: none;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .eu-flag {
+      display: block;
+      flex-shrink: 0;
+      border-radius: 3px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    }
+
+    .eu-flag--nav {
+      width: 39px;
+      height: 26px;
+    }
+
+    .eu-flag--hero {
+      width: 54px;
+      height: 36px;
+    }
+
+    .eu-flag--footer {
+      width: 48px;
+      height: 32px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+      min-width: 0;
+    }
+
+    .brand-eu {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--eu-blue);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-tab-btn[aria-current="page"] {
+      background: var(--eu-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 51, 153, 0.24);
+    }
+
+    .nav-tab-btn[data-section-target="kultura"][aria-current="page"] {
+      background: var(--culture-teal);
+      box-shadow: 0 2px 8px rgba(14, 116, 144, 0.24);
+    }
+
+    .nav-tab-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .nav-tab-btn[aria-current="page"] .nav-tab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-present {
+      appearance: none;
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 16px;
+      min-height: 38px;
+      background: linear-gradient(135deg, var(--eu-blue) 0%, #0b4db8 100%);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 51, 153, 0.24);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-present:hover {
+      background: linear-gradient(135deg, var(--eu-blue-dark) 0%, var(--eu-blue) 100%);
+      box-shadow: 0 6px 16px rgba(0, 51, 153, 0.32);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-present:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    /* ================= GŁÓWNY KONTENER I SCROLL SNAP ================= */
+    .deck-main {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      scroll-snap-type: y proximity;
+      scroll-behavior: smooth;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(2, 132, 199, 0.09), transparent 40%),
+        radial-gradient(circle at 92% 88%, rgba(0, 51, 153, 0.08), transparent 42%),
+        var(--bg-page);
+    }
+
+    body.is-presenting .deck-main {
+      overflow: hidden;
+      scroll-snap-type: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(2, 132, 199, 0.22), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(255, 204, 0, 0.12), transparent 40%),
+        #0b152a;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .deck-main {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Prawa nawigacja kropkowa (tryb strony) */
+    .dot-nav {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 150;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 4px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    body.is-presenting .dot-nav {
+      display: none;
+    }
+
+    .dot-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dot-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .dot-pip {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #94a3b8;
+      transition: transform 0.18s ease, background-color 0.18s ease, height 0.18s ease;
+    }
+
+    .dot-link:hover .dot-pip {
+      background: var(--eu-blue);
+      transform: scale(1.25);
+    }
+
+    .dot-link[aria-current="location"] .dot-pip {
+      height: 18px;
+      background: var(--eu-blue);
+    }
+
+    body[data-active-section="kultura"] .dot-link[aria-current="location"] .dot-pip {
+      background: var(--culture-teal);
+    }
+
+    /* ================= SLAJDY (16:9) ================= */
+    .slide {
+      --canvas-w: calc(100vw - 92px);
+      --canvas-h: calc(100dvh - var(--nav-h) - 24px);
+      scroll-snap-align: start;
+      height: calc(100dvh - var(--nav-h));
+      min-height: 600px;
+      padding: 12px 68px 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.is-presenting .slide {
+      --canvas-w: calc(100vw - 28px);
+      --canvas-h: calc(100dvh - var(--hud-h) - 18px);
+      height: calc(100dvh - var(--hud-h));
+      min-height: 0;
+      padding: 9px 14px;
+    }
+
+    .slide[hidden] {
+      display: none !important;
+    }
+
+    .slide-card {
+      width: min(var(--canvas-w), calc(var(--canvas-h) * 16 / 9));
+      height: min(var(--canvas-h), calc(var(--canvas-w) * 9 / 16));
+      container-type: inline-size;
+      container-name: slide;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(16px, 2vw, 38px) clamp(20px, 2.6vw, 50px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.25vw, 22px);
+      overflow: hidden;
+    }
+
+    .slide-card--split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: clamp(18px, 2.2vw, 40px);
+      align-items: stretch;
+    }
+
+    .slide-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.15vw, 20px);
+      min-height: 0;
+    }
+
+    .slide-head {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 0.7vw, 12px);
+      flex-shrink: 0;
+    }
+
+    .slide-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(4px, 0.45vw, 8px) clamp(11px, 1vw, 18px);
+      border-radius: 999px;
+      font-size: clamp(0.78rem, 0.92vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--aegean-soft);
+      color: #075985;
+    }
+
+    [data-section="kultura"] .section-pill {
+      background: var(--culture-soft);
+      color: var(--culture-teal-dark);
+    }
+
+    .section-pill--todo {
+      background: var(--culture-warm-soft);
+      color: #92400e;
+    }
+
+    .slide-counter-pill {
+      font-size: clamp(0.78rem, 0.92vw, 1.32rem);
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: clamp(3px, 0.35vw, 7px) clamp(10px, 0.9vw, 16px);
+      border-radius: 999px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.45vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .slide-title--hero {
+      font-size: clamp(1.7rem, 2.75vw, 3.8rem);
+    }
+
+    .slide-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 2.05rem);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    /* Karty/punkty na slajdach */
+    .point-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 1vw, 18px);
+      flex-shrink: 0;
+    }
+
+    .point-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .point-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: clamp(9px, 1vw, 18px) clamp(12px, 1.2vw, 22px);
+      font-size: clamp(0.92rem, 1.14vw, 1.8rem);
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    .point-card strong {
+      color: var(--ink-primary);
+      display: block;
+      font-size: clamp(1rem, 1.26vw, 1.95rem);
+      margin-bottom: 3px;
+    }
+
+    .point-card--inline strong {
+      display: inline;
+      margin-bottom: 0;
+    }
+
+    .quote-ribbon {
+      margin: 0;
+      padding: clamp(8px, 0.95vw, 16px) clamp(12px, 1.3vw, 22px);
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(0, 51, 153, 0.06), rgba(2, 132, 199, 0.05));
+      border: 1px solid var(--border-strong);
+      font-size: clamp(0.94rem, 1.18vw, 1.8rem);
+      font-weight: 600;
+      color: var(--eu-blue-dark);
+      flex-shrink: 0;
+    }
+
+    /* Slajd 1: hero elementy */
+    .eu-banner-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: clamp(7px, 0.8vw, 14px) clamp(11px, 1.1vw, 18px);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      width: fit-content;
+    }
+
+    .eu-banner-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .eu-banner-text strong {
+      font-size: clamp(0.86rem, 1.02vw, 1.45rem);
+      color: var(--eu-blue);
+    }
+
+    .eu-banner-text span {
+      font-size: clamp(0.76rem, 0.88vw, 1.25rem);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .school-name {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 2.05rem);
+      font-weight: 700;
+      color: var(--eu-blue);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 0.9vw, 16px);
+    }
+
+    .kpi-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: clamp(8px, 0.9vw, 16px) clamp(11px, 1.1vw, 20px);
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: clamp(0.75rem, 0.86vw, 1.25rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: clamp(0.96rem, 1.22vw, 1.85rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .editable-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .editable-chip {
+      font-size: clamp(0.78rem, 0.88vw, 1.22rem);
+      font-weight: 600;
+      color: var(--ink-muted);
+      border: 1px dashed var(--border-strong);
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    /* Slajd 2: pigułki 8 zawodów */
+    .trade-pills {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(6px, 0.65vw, 12px);
+    }
+
+    .trade-pill {
+      font-size: clamp(0.78rem, 0.92vw, 1.32rem);
+      font-weight: 600;
+      padding: clamp(4px, 0.45vw, 8px) clamp(10px, 0.95vw, 16px);
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+    }
+
+    .stack-cards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 0.95vw, 16px);
+    }
+
+    /* Slajdy 7, 8, 9: puste miejsca do uzupełnienia */
+    .todo-box {
+      border: 2px dashed #d97706;
+      background: #fffbeb;
+      border-radius: var(--radius-md);
+      padding: clamp(10px, 1.2vw, 22px) clamp(14px, 1.5vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 0.9vw, 14px);
+      flex-shrink: 0;
+    }
+
+    .todo-title {
+      margin: 0;
+      font-size: clamp(0.96rem, 1.16vw, 1.7rem);
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .todo-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1vw, 16px);
+    }
+
+    .todo-line {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px dashed #fbbf24;
+      border-radius: 8px;
+      padding: clamp(8px, 0.95vw, 16px) clamp(10px, 1.1vw, 18px);
+      font-size: clamp(0.88rem, 1.05vw, 1.52rem);
+      color: #78350f;
+      min-height: 54px;
+    }
+
+    /* Slajd 17: klauzula UE */
+    .disclaimer-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: clamp(9px, 1vw, 16px) clamp(11px, 1.2vw, 20px);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .disclaimer-text {
+      margin: 0;
+      font-size: clamp(0.76rem, 0.84vw, 1.18rem);
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+
+    @supports (font-size: 1cqi) {
+      .slide-card {
+        padding: clamp(16px, 2.0cqi, 38px) clamp(20px, 2.6cqi, 50px);
+        gap: clamp(10px, 1.25cqi, 22px);
+      }
+
+      .slide-card--split {
+        gap: clamp(18px, 2.2cqi, 40px);
+      }
+
+      .slide-copy {
+        gap: clamp(8px, 1.15cqi, 20px);
+      }
+
+      .slide-head {
+        gap: clamp(6px, 0.7cqi, 12px);
+      }
+
+      .section-pill {
+        padding: clamp(4px, 0.45cqi, 8px) clamp(11px, 1cqi, 18px);
+        font-size: clamp(0.78rem, 0.92cqi, 1.32rem);
+      }
+
+      .slide-counter-pill {
+        font-size: clamp(0.78rem, 0.92cqi, 1.32rem);
+        padding: clamp(3px, 0.35cqi, 7px) clamp(10px, 0.9cqi, 16px);
+      }
+
+      .slide-title {
+        font-size: clamp(1.5rem, 2.45cqi, 3.4rem);
+      }
+
+      .slide-title--hero {
+        font-size: clamp(1.7rem, 2.75cqi, 3.8rem);
+      }
+
+      .slide-lead,
+      .school-name {
+        font-size: clamp(1rem, 1.35cqi, 2.05rem);
+      }
+
+      .point-grid {
+        gap: clamp(8px, 1cqi, 18px);
+      }
+
+      .point-card {
+        font-size: clamp(0.92rem, 1.14cqi, 1.8rem);
+        padding: clamp(9px, 1cqi, 18px) clamp(12px, 1.2cqi, 22px);
+      }
+
+      .point-card strong {
+        font-size: clamp(1rem, 1.26cqi, 1.95rem);
+      }
+
+      .quote-ribbon {
+        font-size: clamp(0.94rem, 1.18cqi, 1.8rem);
+        padding: clamp(8px, 0.95cqi, 16px) clamp(12px, 1.3cqi, 22px);
+      }
+
+      .eu-banner-text strong {
+        font-size: clamp(0.86rem, 1.02cqi, 1.45rem);
+      }
+
+      .eu-banner-text span {
+        font-size: clamp(0.76rem, 0.88cqi, 1.25rem);
+      }
+
+      .kpi-label {
+        font-size: clamp(0.75rem, 0.86cqi, 1.25rem);
+      }
+
+      .kpi-value {
+        font-size: clamp(0.96rem, 1.22cqi, 1.85rem);
+      }
+
+      .editable-chip {
+        font-size: clamp(0.78rem, 0.88cqi, 1.22rem);
+      }
+
+      .trade-pill {
+        font-size: clamp(0.78rem, 0.92cqi, 1.32rem);
+        padding: clamp(4px, 0.45cqi, 8px) clamp(10px, 0.95cqi, 16px);
+      }
+
+      .todo-title {
+        font-size: clamp(0.96rem, 1.16cqi, 1.7rem);
+      }
+
+      .todo-line {
+        font-size: clamp(0.88rem, 1.05cqi, 1.52rem);
+      }
+
+      .disclaimer-text {
+        font-size: clamp(0.76rem, 0.84cqi, 1.18rem);
+      }
+
+      .photo-hint {
+        font-size: clamp(0.84rem, 1cqi, 1.4rem);
+      }
+
+      .photo-slot > figcaption {
+        font-size: clamp(0.82rem, 0.95cqi, 1.32rem);
+      }
+    }
+
+    /* ================= SIATKA ZDJĘĆ NA SLAJD I GALERIA ================= */
+    .photo-stage {
+      flex: 1 1 0;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-stage > .photo-grid {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .photo-grid {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 1.5vw, 22px);
+    }
+
+    .photo-grid--stacked {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      height: 100%;
+    }
+
+    .photo-slot {
+      margin: 0;
+      position: relative;
+      height: 100%;
+      min-height: 150px;
+      border-radius: var(--radius-md);
+      border: 2px dashed var(--border-strong);
+      background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .photo-slot[hidden] {
+      display: none !important;
+    }
+
+    [data-section="kultura"] .photo-slot {
+      background: linear-gradient(145deg, #f8fafc 0%, #ecfeff 100%);
+    }
+
+    .photo-slot:has(> img),
+    .photo-slot.has-photo {
+      border-style: solid;
+      border-color: var(--border);
+      background: #0f172a;
+    }
+
+    .photo-slot > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-width: 92%;
+    }
+
+    .photo-slot:has(> img) .photo-placeholder,
+    .photo-slot.has-photo .photo-placeholder {
+      display: none;
+    }
+
+    .photo-slot-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--eu-blue);
+      background: rgba(0, 51, 153, 0.09);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    [data-section="kultura"] .photo-slot-badge {
+      color: var(--culture-teal-dark);
+      background: rgba(14, 116, 144, 0.11);
+    }
+
+    .photo-icon {
+      width: 30px;
+      height: 30px;
+      color: var(--aegean-blue);
+      opacity: 0.85;
+    }
+
+    [data-section="kultura"] .photo-icon {
+      color: var(--culture-teal);
+    }
+
+    .photo-hint {
+      font-size: clamp(0.84rem, 1vw, 1.4rem);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.32;
+    }
+
+    .photo-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .photo-slot > figcaption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 7px 14px;
+      font-size: clamp(0.82rem, 0.95vw, 1.32rem);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.90);
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .photo-slot:has(> img) > figcaption,
+    .photo-slot.has-photo > figcaption {
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.84));
+      color: #ffffff;
+      border-top: 0;
+      padding: 18px 14px 9px;
+    }
+
+    .photo-open-btn {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: zoom-in;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+    }
+
+    .photo-zoom-pill {
+      margin: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.74);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.85;
+      transition: opacity 0.16s ease, background-color 0.16s ease;
+    }
+
+    .photo-open-btn:hover .photo-zoom-pill,
+    .photo-open-btn:focus-visible .photo-zoom-pill {
+      opacity: 1;
+      background: var(--eu-blue);
+    }
+
+    .photo-open-btn:focus-visible {
+      outline: 3px solid var(--eu-blue);
+      outline-offset: -4px;
+    }
+
+    @supports selector(:has(*)) {
+      .photo-open-btn:focus-visible {
+        outline: none;
+      }
+
+      .photo-slot:has(.photo-open-btn:focus-visible) {
+        outline: 3px solid var(--eu-blue);
+        outline-offset: 2px;
+      }
+    }
+
+    .gallery-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .gallery-pager-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gallery-pager-info {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gallery-pager-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      min-height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gallery-pager-btn:hover:not(:disabled) {
+      background: var(--aegean-soft);
+      border-color: var(--aegean-blue);
+      color: var(--eu-blue-dark);
+    }
+
+    .gallery-pager-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .gallery-pager-btn--open {
+      background: var(--eu-blue);
+      border-color: var(--eu-blue);
+      color: #ffffff;
+    }
+
+    .gallery-pager-btn--open:hover {
+      background: var(--eu-blue-dark);
+      color: #ffffff;
+    }
+
+    /* ================= ANIMACJE WJAZDU TEKSTU I ZDJĘĆ ================= */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes item-slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(var(--enter-x, 44px));
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes photo-slide-in {
+        from {
+          opacity: 0;
+          transform: translate3d(var(--enter-x, 44px), 12px, 0) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      .slide.anim-enter-forward {
+        --enter-x: 46px;
+      }
+
+      .slide.anim-enter-backward {
+        --enter-x: -46px;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) .slide-head {
+        animation: item-slide-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) :is(.point-card, .kpi-item, .trade-pills, .todo-box, .quote-ribbon, .disclaimer-card, .editable-row) {
+        animation: item-slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.10s backwards;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) :is(.point-card:nth-child(2), .kpi-item:nth-child(2), .stack-cards > .point-card:nth-child(2)) {
+        animation-delay: 0.16s;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) :is(.point-card:nth-child(3), .kpi-item:nth-child(3), .stack-cards > .point-card:nth-child(3)) {
+        animation-delay: 0.22s;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) :is(.point-card:nth-child(4), .kpi-item:nth-child(4)) {
+        animation-delay: 0.28s;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) .photo-slot {
+        animation: photo-slide-in 0.50s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+      }
+
+      .slide:is(.anim-enter-forward, .anim-enter-backward) .photo-slot:nth-of-type(2) {
+        animation-delay: 0.28s;
+      }
+
+      .photo-slot.is-pair-entering {
+        animation: photo-slide-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      }
+    }
+
+    /* ================= LIGHTBOX (TOP LAYER DIALOG) ================= */
+    .photo-lightbox {
+      border: 0;
+      padding: 0;
+      margin: auto;
+      background: transparent;
+      width: min(94vw, 1320px);
+      max-width: min(94vw, 1320px);
+      max-height: 92dvh;
+      color: #f8fafc;
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .photo-lightbox {
+        transform: scale(0.95);
+      }
+    }
+
+    :is(.photo-lightbox[open]):where(:not([data-closing])) {
+      opacity: 1;
+    }
+
+    @starting-style {
+      :is(.photo-lightbox[open]):where(:not([data-closing])) {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :is(.photo-lightbox[open]):where(:not([data-closing])) {
+        transform: scale(1);
+      }
+
+      @starting-style {
+        :is(.photo-lightbox[open]):where(:not([data-closing])) {
+          transform: scale(0.95);
+        }
+      }
+    }
+
+    .photo-lightbox::backdrop {
+      background-color: rgba(8, 15, 32, 0);
+      backdrop-filter: blur(6px);
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    :is(.photo-lightbox[open]):where(:not([data-closing]))::backdrop {
+      background-color: rgba(8, 15, 32, 0.84);
+    }
+
+    @starting-style {
+      :is(.photo-lightbox[open]):where(:not([data-closing]))::backdrop {
+        background-color: rgba(8, 15, 32, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-lightbox,
+      .photo-lightbox::backdrop {
+        transition-duration: 0.1s;
+      }
+    }
+
+    .lightbox-shell {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 92dvh;
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .lightbox-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lightbox-counter {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: var(--eu-gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-close {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 280px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      background: #090f1d;
+    }
+
+    .lightbox-nav {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lightbox-nav:hover:not(:disabled) {
+      background: var(--eu-blue);
+      border-color: #60a5fa;
+    }
+
+    .lightbox-nav:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .lightbox-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    #lightbox-img {
+      max-width: 100%;
+      max-height: 64dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #020617;
+    }
+
+    #lightbox-img[hidden] {
+      display: none;
+    }
+
+    .lightbox-empty {
+      width: min(680px, 100%);
+      padding: 36px 24px;
+      border-radius: 14px;
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      background: rgba(30, 41, 59, 0.72);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-empty[hidden] {
+      display: none;
+    }
+
+    .lightbox-empty-icon {
+      width: 48px;
+      height: 48px;
+      color: #38bdf8;
+    }
+
+    .lightbox-empty-hint {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .lightbox-empty-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      color: var(--eu-gold);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    .lightbox-empty-note {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      max-width: 48ch;
+    }
+
+    .lightbox-caption {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .lightbox-thumbs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .lightbox-thumb {
+      appearance: none;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 40px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .lightbox-thumb img {
+      width: 44px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .lightbox-thumb[aria-current="true"] {
+      border-color: var(--eu-gold);
+      background: rgba(255, 204, 0, 0.16);
+      color: var(--eu-gold);
+    }
+
+    /* ================= STOPKA STRONY (TRYB STRONY) ================= */
+    .site-footer {
+      width: min(calc(100vw - 92px), calc((100dvh - var(--nav-h) - 24px) * 16 / 9));
+      margin: 8px auto 28px;
+      padding: 18px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    body.is-presenting .site-footer {
+      display: none;
+    }
+
+    .footer-eu {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 520px;
+    }
+
+    .footer-eu p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .btn-switch-section {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      min-height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-switch-section:hover {
+      background: var(--aegean-soft);
+      border-color: var(--aegean-blue);
+      color: var(--eu-blue-dark);
+    }
+
+    /* ================= HUD PREZENTACJI ================= */
+    .presenter-hud {
+      position: relative;
+      flex-shrink: 0;
+      height: var(--hud-h);
+      z-index: 300;
+      background: rgba(11, 21, 42, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 clamp(12px, 2.5vw, 28px);
+    }
+
+    .presenter-hud[hidden] {
+      display: none;
+    }
+
+    .hud-progress {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hud-progress-fill {
+      height: 100%;
+      width: 5.88%;
+      background: linear-gradient(90deg, var(--eu-gold) 0%, #38bdf8 100%);
+      transition: width 0.25s ease;
+    }
+
+    .hud-left, .hud-center, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-section-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+
+    .hud-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hud-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .hud-btn--active {
+      background: var(--eu-blue);
+      border-color: #60a5fa;
+    }
+
+    .hud-counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-width: 56px;
+      text-align: center;
+      color: var(--eu-gold);
+    }
+
+    .hud-hint {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* ================= RESPONSYWNOŚĆ I EKRANY DOTYKOWE ================= */
+    @media (max-width: 960px), (max-height: 620px) {
+      .slide {
+        height: auto;
+        min-height: calc(100dvh - var(--nav-h));
+        padding: 14px 16px;
+      }
+
+      .slide-card {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .slide-card--split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .point-grid, .point-grid--3, .todo-lines, .photo-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .photo-slot {
+        min-height: 210px;
+      }
+
+      .site-footer {
+        width: calc(100% - 32px);
+      }
+
+      .dot-nav, .hud-hint {
+        display: none;
+      }
+
+      .brand-title {
+        display: none;
+      }
+
+      .lightbox-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+      }
+
+      .lightbox-nav--prev { left: 10px; }
+      .lightbox-nav--next { right: 10px; }
+    }
+
+    @media (max-width: 680px) {
+      .site-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+      }
+
+      .nav-tab-btn {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+      }
+
+      .hud-left .hud-btn {
+        display: none;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .nav-tab-btn,
+      .btn-present,
+      .hud-btn,
+      .btn-switch-section,
+      .gallery-pager-btn,
+      .lightbox-close,
+      .lightbox-nav,
+      .lightbox-thumb {
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .dot-link {
+        min-width: 36px;
+        min-height: 36px;
+      }
+    }
+  </style>
+</head>
+<body data-active-section="praktyki">
+  <a id="skip-link" href="#heading-praktyki" class="skip-link visually-hidden">Przejdź do treści głównej</a>
+
+  <!-- Stały komunikat dla czytników ekranu przy zmianie slajdu lub sekcji -->
+  <div id="slide-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ================= GÓRNY NAVBAR ================= -->
+  <header class="site-header" id="site-header">
+    <div class="brand-lockup">
+      <svg class="eu-flag eu-flag--nav" role="img" viewBox="0 0 270 180">
+        <title>Flaga Unii Europejskiej</title>
+        <rect width="270" height="180" fill="#003399"/>
+        <path fill="#FFCC00" d="M135.00,20.00 L137.25,26.91 L144.51,26.91 L138.63,31.18 L140.88,38.09 L135.00,33.82 L129.12,38.09 L131.37,31.18 L125.49,26.91 L132.75,26.91 Z M165.00,28.04 L167.25,34.95 L174.51,34.95 L168.63,39.22 L170.88,46.13 L165.00,41.86 L159.12,46.13 L161.37,39.22 L155.49,34.95 L162.75,34.95 Z M186.96,50.00 L189.21,56.91 L196.47,56.91 L190.59,61.18 L192.84,68.09 L186.96,63.82 L181.08,68.09 L183.33,61.18 L177.45,56.91 L184.72,56.91 Z M195.00,80.00 L197.25,86.91 L204.51,86.91 L198.63,91.18 L200.88,98.09 L195.00,93.82 L189.12,98.09 L191.37,91.18 L185.49,86.91 L192.75,86.91 Z M186.96,110.00 L189.21,116.91 L196.47,116.91 L190.59,121.18 L192.84,128.09 L186.96,123.82 L181.08,128.09 L183.33,121.18 L177.45,116.91 L184.72,116.91 Z M165.00,131.96 L167.25,138.87 L174.51,138.87 L168.63,143.14 L170.88,150.05 L165.00,145.78 L159.12,150.05 L161.37,143.14 L155.49,138.87 L162.75,138.87 Z M135.00,140.00 L137.25,146.91 L144.51,146.91 L138.63,151.18 L140.88,158.09 L135.00,153.82 L129.12,158.09 L131.37,151.18 L125.49,146.91 L132.75,146.91 Z M105.00,131.96 L107.25,138.87 L114.51,138.87 L108.63,143.14 L110.88,150.05 L105.00,145.78 L99.12,150.05 L101.37,143.14 L95.49,138.87 L102.75,138.87 Z M83.04,110.00 L85.28,116.91 L92.55,116.91 L86.67,121.18 L88.92,128.09 L83.04,123.82 L77.16,128.09 L79.41,121.18 L73.53,116.91 L80.79,116.91 Z M75.00,80.00 L77.25,86.91 L84.51,86.91 L78.63,91.18 L80.88,98.09 L75.00,93.82 L69.12,98.09 L71.37,91.18 L65.49,86.91 L72.75,86.91 Z M83.04,50.00 L85.28,56.91 L92.55,56.91 L86.67,61.18 L88.92,68.09 L83.04,63.82 L77.16,68.09 L79.41,61.18 L73.53,56.91 L80.79,56.91 Z M105.00,28.04 L107.25,34.95 L114.51,34.95 L108.63,39.22 L110.88,46.13 L105.00,41.86 L99.12,46.13 L101.37,39.22 L95.49,34.95 L102.75,34.95 Z"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-eu">Dofinansowane przez Unię Europejską</span>
+        <span class="brand-title">Erasmus+ Grecja 2026 • ZZSP Zgierz</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Sekcje prezentacji">
+      <button type="button" class="nav-tab-btn" id="tab-praktyki" data-section-target="praktyki" aria-current="page">
+        Praktyki zawodowe <span class="nav-tab-count">10</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="tab-kultura" data-section-target="kultura">
+        Kultura i region <span class="nav-tab-count">7</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-present" id="btn-present">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        Tryb prezentacji
+      </button>
+    </div>
+  </header>
+
+  <!-- Kropki nawigacyjne po slajdach aktywnej podstrony -->
+  <nav class="dot-nav" id="dot-nav" aria-label="Slajdy w bieżącej sekcji">
+    <ul class="dot-list" id="dot-list"></ul>
+  </nav>
+
+  <!-- ================= GŁÓWNA TREŚĆ / POKAZ SLAJDÓW ================= -->
+  <main class="deck-main" id="deck" tabindex="0">
+
+    <!-- ================================================================
+         PODSTRONA 1: PRAKTYKI ZAWODOWE (SLAJDY 1–10)
+         ================================================================ -->
+    <div class="page-section" id="section-praktyki" data-section="praktyki">
+
+      <!-- SLAJD 1: TYTUŁOWY -->
+      <article class="slide" id="slide-1" data-slide="1" data-section="praktyki" data-title="Mobilność zawodowa w Grecji — Podsumowanie projektu">
+        <div class="slide-card slide-card--split">
+          <div class="slide-copy">
+            <div class="slide-head">
+              <div class="eu-banner-box">
+                <svg class="eu-flag eu-flag--hero" role="img" viewBox="0 0 270 180">
+                  <title>Flaga Unii Europejskiej</title>
+                  <rect width="270" height="180" fill="#003399"/>
+                  <path fill="#FFCC00" d="M135.00,20.00 L137.25,26.91 L144.51,26.91 L138.63,31.18 L140.88,38.09 L135.00,33.82 L129.12,38.09 L131.37,31.18 L125.49,26.91 L132.75,26.91 Z M165.00,28.04 L167.25,34.95 L174.51,34.95 L168.63,39.22 L170.88,46.13 L165.00,41.86 L159.12,46.13 L161.37,39.22 L155.49,34.95 L162.75,34.95 Z M186.96,50.00 L189.21,56.91 L196.47,56.91 L190.59,61.18 L192.84,68.09 L186.96,63.82 L181.08,68.09 L183.33,61.18 L177.45,56.91 L184.72,56.91 Z M195.00,80.00 L197.25,86.91 L204.51,86.91 L198.63,91.18 L200.88,98.09 L195.00,93.82 L189.12,98.09 L191.37,91.18 L185.49,86.91 L192.75,86.91 Z M186.96,110.00 L189.21,116.91 L196.47,116.91 L190.59,121.18 L192.84,128.09 L186.96,123.82 L181.08,128.09 L183.33,121.18 L177.45,116.91 L184.72,116.91 Z M165.00,131.96 L167.25,138.87 L174.51,138.87 L168.63,143.14 L170.88,150.05 L165.00,145.78 L159.12,150.05 L161.37,143.14 L155.49,138.87 L162.75,138.87 Z M135.00,140.00 L137.25,146.91 L144.51,146.91 L138.63,151.18 L140.88,158.09 L135.00,153.82 L129.12,158.09 L131.37,151.18 L125.49,146.91 L132.75,146.91 Z M105.00,131.96 L107.25,138.87 L114.51,138.87 L108.63,143.14 L110.88,150.05 L105.00,145.78 L99.12,150.05 L101.37,143.14 L95.49,138.87 L102.75,138.87 Z M83.04,110.00 L85.28,116.91 L92.55,116.91 L86.67,121.18 L88.92,128.09 L83.04,123.82 L77.16,128.09 L79.41,121.18 L73.53,116.91 L80.79,116.91 Z M75.00,80.00 L77.25,86.91 L84.51,86.91 L78.63,91.18 L80.88,98.09 L75.00,93.82 L69.12,98.09 L71.37,91.18 L65.49,86.91 L72.75,86.91 Z M83.04,50.00 L85.28,56.91 L92.55,56.91 L86.67,61.18 L88.92,68.09 L83.04,63.82 L77.16,68.09 L79.41,61.18 L73.53,56.91 L80.79,56.91 Z M105.00,28.04 L107.25,34.95 L114.51,34.95 L108.63,39.22 L110.88,46.13 L105.00,41.86 L99.12,46.13 L101.37,39.22 L95.49,34.95 L102.75,34.95 Z"/>
+                </svg>
+                <div class="eu-banner-text">
+                  <strong>Dofinansowane przez Unię Europejską</strong>
+                  <span>Program Erasmus+ • Kształcenie i szkolenia zawodowe (VET)</span>
+                </div>
+              </div>
+
+              <h1 class="slide-title slide-title--hero" id="heading-praktyki" tabindex="-1">
+                Mobilność zawodowa w Grecji — Podsumowanie projektu
+              </h1>
+              <p class="school-name">Zgierski Zespół Szkół Ponadpodstawowych im. Jana Pawła II w Zgierzu</p>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-item">
+                <span class="kpi-label">Uczestnicy</span>
+                <span class="kpi-value">40 uczniów • 8 profili technikum</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-label">Termin mobilności</span>
+                <span class="kpi-value">25.10.2026 – 07.11.2026</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-label">Miejsce pobytu</span>
+                <span class="kpi-value">Poseidon Palace, Leptokaria</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-label">Partner zagraniczny</span>
+                <span class="kpi-value">Olympus Education (Grecja)</span>
+              </div>
+            </div>
+
+            <div class="editable-row">
+              <!-- UZUPEŁNIJ NUMER PROJEKTU Z UMOWY FRSE -->
+              <span class="editable-chip">[Nr projektu: do uzupełnienia z umowy]</span>
+              <span class="editable-chip">[Miejsce na logo szkoły — opcjonalnie]</span>
+            </div>
+          </div>
+
+          <div class="photo-grid photo-grid--stacked">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/01-grupa-erasmus.jpg" alt="Zdjęcie grupowe 40 uczniów ZZSP Zgierz biorących udział w mobilności Erasmus+ w Grecji"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Zdjęcie grupowe całej ekipy (40 uczniów i opiekunowie)</span>
+                <code class="photo-file">zdjecia/01-grupa-erasmus.jpg</code>
+              </div>
+              <figcaption>Uczestnicy mobilności Erasmus+ z ZZSP im. Jana Pawła II w Zgierzu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/01-poseidon-palace.jpg" alt="Ośrodek Poseidon Palace przy Leptokarii na Riwierze Olimpijskiej"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Poseidon Palace przy Leptokarii / Riwiera Olimpijska</span>
+                <code class="photo-file">zdjecia/01-poseidon-palace.jpg</code>
+              </div>
+              <figcaption>Poseidon Palace przy Leptokarii — nasza baza podczas pobytu</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 2: CELE PROJEKTU I PRZYGOTOWANIE -->
+      <article class="slide" id="slide-2" data-slide="2" data-section="praktyki" data-title="Cele projektu, profile zawodowe i przygotowanie">
+        <div class="slide-card slide-card--split">
+          <div class="slide-copy">
+            <div class="slide-head">
+              <div class="slide-meta-row">
+                <span class="section-pill">Praktyki zawodowe</span>
+                <span class="slide-counter-pill">Slajd 2 / 17</span>
+              </div>
+              <h2 class="slide-title" tabindex="-1">Profile uczestników i przygotowanie do wyjazdu</h2>
+              <p class="slide-lead">40 uczniów technikum reprezentujących 8 kierunków kształcenia zawodowego:</p>
+            </div>
+
+            <ul class="trade-pills">
+              <li class="trade-pill">Programista</li>
+              <li class="trade-pill">Informatyk</li>
+              <li class="trade-pill">Robotyk</li>
+              <li class="trade-pill">Logistyk</li>
+              <li class="trade-pill">Elektryk</li>
+              <li class="trade-pill">Budownictwo</li>
+              <li class="trade-pill">Fryzjer</li>
+              <li class="trade-pill">Odnawialne źródła energii</li>
+            </ul>
+
+            <ul class="stack-cards">
+              <li class="point-card">
+                <strong>Zajęcia językowe przed wyjazdem</strong>
+                Przygotowanie z języka angielskiego komunikacyjnego i słownictwa branżowego.
+              </li>
+              <li class="point-card">
+                <strong>Test kompetencji z języka angielskiego</strong>
+                Diagnoza poziomu językowego uczestników przed rozpoczęciem mobilności.
+              </li>
+              <li class="point-card">
+                <strong>Zajęcia kulturowe i organizacyjne</strong>
+                Poznanie realiów pracy w Grecji oraz programu praktyk z Olympus Education.
+              </li>
+            </ul>
+          </div>
+
+          <div class="photo-grid photo-grid--stacked">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/02-przygotowania-1.jpg" alt="Zajęcia językowe i kulturowe uczniów przed wyjazdem do Grecji"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Zajęcia językowe i kulturowe przed wyjazdem</span>
+                <code class="photo-file">zdjecia/02-przygotowania-1.jpg</code>
+              </div>
+              <figcaption>Przygotowanie kulturowo-językowe przed mobilnością</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/02-test-jezykowy-2.jpg" alt="Test kompetencji z języka angielskiego przed wyjazdem"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Test kompetencji z języka angielskiego / spotkanie</span>
+                <code class="photo-file">zdjecia/02-test-jezykowy-2.jpg</code>
+              </div>
+              <figcaption>Test kompetencji językowych oraz odprawa przed wyjazdem</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 3: PROGRAMIŚCI, INFORMATYCY I ROBOTYCY -->
+      <article class="slide" id="slide-3" data-slide="3" data-section="praktyki" data-title="Programiści, Informatycy i Robotycy — LEGO SPIKE Prime">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Praktyki zawodowe • IT i Robotyka</span>
+              <span class="slide-counter-pill">Slajd 3 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Programiści, Informatycy i Robotycy: LEGO SPIKE Prime</h2>
+            <p class="slide-lead">Praktyczne zajęcia z robotyki i programowania systemów wbudowanych</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Konstrukcja i interfejs</strong>
+              Montaż bazy jezdnej <em>Driving Base</em> oraz konfiguracja bezprzewodowego połączenia Bluetooth z Hubem.
+            </li>
+            <li class="point-card">
+              <strong>Programowanie w Scratch</strong>
+              Tworzenie procedur nawigacyjnych na macie (przejazd z punktu A do B) z sygnalizacją stanu na matrycy LED.
+            </li>
+            <li class="point-card">
+              <strong>Akwizycja danych z czujników</strong>
+              Wykorzystanie czujników zbliżeniowych i koloru do precyzyjnego reagowania na otoczenie.
+            </li>
+            <li class="point-card">
+              <strong>Autonomiczny transport obiektów</strong>
+              Integracja mechaniki i algorytmów w zadaniu samodzielnego podejmowania i przewozu ładunków.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/03-robotyka-1.jpg" alt="Montaż bazy jezdnej Driving Base LEGO SPIKE Prime i konfiguracja Bluetooth"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Montaż bazy jezdnej Driving Base i praca z Hubem</span>
+                <code class="photo-file">zdjecia/03-robotyka-1.jpg</code>
+              </div>
+              <figcaption>Budowa bazy jezdnej Driving Base oraz konfiguracja Huba</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/03-robotyka-2.jpg" alt="Programowanie robota w Scratch i testy przejazdu z czujnikami na macie"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Programowanie w Scratch i testy z czujnikami na macie</span>
+                <code class="photo-file">zdjecia/03-robotyka-2.jpg</code>
+              </div>
+              <figcaption>Testowanie procedur nawigacyjnych i czujników na macie</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 4: JOIST INNOVATION PARK -->
+      <article class="slide" id="slide-4" data-slide="4" data-section="praktyki" data-title="Wizyta studyjna: JOIST Innovation Park w Larisie">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Praktyki zawodowe • Wizyta studyjna</span>
+              <span class="slide-counter-pill">Slajd 4 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">JOIST Innovation Park w Larisie — nauka spotyka praktykę</h2>
+            <p class="slide-lead">Wizyta programistów, informatyków, robotyków, elektryków i logistyków</p>
+          </div>
+
+          <ul class="point-grid point-grid--3">
+            <li class="point-card">
+              <strong>Regionalny hub innowacji</strong>
+              Jedno z największych centrów innowacji i transferu technologii w Europie Południowo-Wschodniej.
+            </li>
+            <li class="point-card">
+              <strong>Nowoczesne technologie</strong>
+              Poznawanie innowacyjnych rozwiązań cyfrowych, prototypowania i współpracy biznesu z edukacją.
+            </li>
+            <li class="point-card">
+              <strong>Międzybranżowa inspiracja</strong>
+              Wspólne doświadczenie uczniów z pięciu kierunków technicznych pokazujące realne trendy rynku pracy.
+            </li>
+          </ul>
+
+          <p class="quote-ribbon">„Uczymy się, odkrywamy i rozwijamy – także poza granicami kraju!”</p>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/04-joist-1.jpg" alt="Grupa uczniów podczas wizyty w JOIST Innovation Park w Larisie"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Uczestnicy wizyty w JOIST Innovation Park</span>
+                <code class="photo-file">zdjecia/04-joist-1.jpg</code>
+              </div>
+              <figcaption>Uczniowie pięciu profili w centrum innowacji JOIST w Larisie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/04-joist-2.jpg" alt="Prezentacja nowoczesnych technologii w JOIST Innovation Park"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Strefa nowoczesnych technologii i rozwiązań praktycznych</span>
+                <code class="photo-file">zdjecia/04-joist-2.jpg</code>
+              </div>
+              <figcaption>Poznawanie innowacyjnych rozwiązań technologicznych na miejscu</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 5: LOGISTYCY -->
+      <article class="slide" id="slide-5" data-slide="5" data-section="praktyki" data-title="Logistycy — Systemy telematyczne FMS (PowerFleet)">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Praktyki zawodowe • Logistyka</span>
+              <span class="slide-counter-pill">Slajd 5 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Logistycy: Systemy zarządzania flotą FMS (PowerFleet)</h2>
+            <p class="slide-lead">Praktyczne wykorzystanie telematyki w transporcie i planowaniu dostaw</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Monitoring taboru na żywo</strong>
+              Obsługa oprogramowania telematycznego <strong>PowerFleet</strong> do śledzenia pojazdów w czasie rzeczywistym.
+            </li>
+            <li class="point-card">
+              <strong>Analiza tras i statusów</strong>
+              Weryfikacja przebiegu tras GPS, parametrów pracy pojazdów oraz aktualnych statusów realizacji dostaw.
+            </li>
+            <li class="point-card">
+              <strong>Parametryzacja bazy FMS</strong>
+              Wprowadzanie, porządkowanie i konfiguracja danych kontrahentów w systemie zarządzania flotą.
+            </li>
+            <li class="point-card">
+              <strong>Optymalizacja ekonomiczna</strong>
+              Dobór odpowiednich środków transportu w oparciu o kryterium odległości przewozu i wskaźniki kosztowe.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/05-logistyka-1.jpg" alt="Uczniowie technikum logistycznego podczas pracy w systemie PowerFleet"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praca przy stanowisku z oprogramowaniem PowerFleet</span>
+                <code class="photo-file">zdjecia/05-logistyka-1.jpg</code>
+              </div>
+              <figcaption>Obsługa oprogramowania telematycznego PowerFleet (FMS)</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/05-logistyka-2.jpg" alt="Analiza tras GPS i dobór środków transportu przez logistyków"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Analiza tras GPS i optymalizacja kosztów transportu</span>
+                <code class="photo-file">zdjecia/05-logistyka-2.jpg</code>
+              </div>
+              <figcaption>Analiza tras GPS, statusów dostaw i parametrów taboru</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 6: FRYZJERZY -->
+      <article class="slide" id="slide-6" data-slide="6" data-section="praktyki" data-title="Fryzjerzy — Praktyki w salonie w Platamonas">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Praktyki zawodowe • Usługi fryzjerskie</span>
+              <span class="slide-counter-pill">Slajd 6 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Fryzjerzy: Praktyki w salonie w Platamonas</h2>
+            <p class="slide-lead">Doskonalenie warsztatu zawodowego w nadmorskim salonie fryzjerskim w Grecji</p>
+          </div>
+
+          <ul class="point-grid point-grid--3">
+            <li class="point-card">
+              <strong>Praca w greckim salonie</strong>
+              Codzienne praktyki zawodowe pod okiem doświadczonych stylistów w miejscowości Platamonas.
+            </li>
+            <li class="point-card">
+              <strong>Techniki strzyżenia i koloryzacji</strong>
+              Wykonywanie nowoczesnych strzyżeń, pasemek, zabiegów pielęgnacyjnych oraz stylizacji włosów.
+            </li>
+            <li class="point-card">
+              <strong>Obsługa międzynarodowego klienta</strong>
+              Rozwój komunikacji w języku obcym, higieny stanowiska i standardów pracy w branży beauty.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/06-fryzjerstwo-1.jpg" alt="Praktyki fryzjerskie w salonie w Platamonas"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praca przy stanowisku w salonie w Platamonas</span>
+                <code class="photo-file">zdjecia/06-fryzjerstwo-1.jpg</code>
+              </div>
+              <figcaption>Praktyki zawodowe w salonie fryzjerskim w Platamonas</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/06-fryzjerstwo-2.jpg" alt="Wykonywanie pasemek, strzyżenia i stylizacji podczas praktyk"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Strzyżenie, pasemka oraz stylizacja włosów</span>
+                <code class="photo-file">zdjecia/06-fryzjerstwo-2.jpg</code>
+              </div>
+              <figcaption>Strzyżenie, pasemka i codzienna obsługa klientów salonu</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 7: ELEKTRYCY (DO UZUPEŁNIENIA) -->
+      <article class="slide" id="slide-7" data-slide="7" data-section="praktyki" data-title="Elektrycy — Praktyki zawodowe">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <div class="badge-group">
+                <span class="section-pill">Praktyki zawodowe • Elektrotechnika</span>
+                <span class="section-pill section-pill--todo">Do uzupełnienia</span>
+              </div>
+              <span class="slide-counter-pill">Slajd 7 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Elektrycy — Praktyki zawodowe w Grecji</h2>
+          </div>
+
+          <!-- UZUPEŁNIJ OPIS: ELEKTRYCY (zastąp pola poniżej 3-4 krótkimi punktami z programu stażu) -->
+          <div class="todo-box">
+            <p class="todo-title">Miejsce na opis praktyk profilu Technik Elektryk (do uzupełnienia przed wydarzeniem):</p>
+            <ul class="todo-lines">
+              <li class="todo-line"><strong>1. Zakres zadań:</strong> [wpisz wykonywane instalacje, pomiary lub układy sterowania]</li>
+              <li class="todo-line"><strong>2. Narzędzia i sprzęt:</strong> [wpisz używaną aparaturę pomiarową i osprzęt]</li>
+              <li class="todo-line"><strong>3. Kompetencje:</strong> [wpisz główne umiejętności zdobyte podczas stażu]</li>
+            </ul>
+          </div>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/07-elektrycy-1.jpg" alt="Praktyki zawodowe uczniów profilu technik elektryk w Grecji — zdjęcie 1"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praktyki zawodowe — profil Elektryk (ujęcie 1)</span>
+                <code class="photo-file">zdjecia/07-elektrycy-1.jpg</code>
+              </div>
+              <figcaption>Elektrycy podczas zajęć praktycznych</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/07-elektrycy-2.jpg" alt="Praktyki zawodowe uczniów profilu technik elektryk w Grecji — zdjęcie 2"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praktyki zawodowe — profil Elektryk (ujęcie 2)</span>
+                <code class="photo-file">zdjecia/07-elektrycy-2.jpg</code>
+              </div>
+              <figcaption>Zadania warsztatowe i pomiary elektryczne</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 8: BUDOWNICTWO (DO UZUPEŁNIENIA) -->
+      <article class="slide" id="slide-8" data-slide="8" data-section="praktyki" data-title="Budownictwo — Praktyki zawodowe">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <div class="badge-group">
+                <span class="section-pill">Praktyki zawodowe • Budownictwo</span>
+                <span class="section-pill section-pill--todo">Do uzupełnienia</span>
+              </div>
+              <span class="slide-counter-pill">Slajd 8 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Budownictwo — Praktyki zawodowe w Grecji</h2>
+          </div>
+
+          <!-- UZUPEŁNIJ OPIS: BUDOWNICTWO (zastąp pola poniżej 3-4 krótkimi punktami z programu stażu) -->
+          <div class="todo-box">
+            <p class="todo-title">Miejsce na opis praktyk profilu Technik Budownictwa (do uzupełnienia przed wydarzeniem):</p>
+            <ul class="todo-lines">
+              <li class="todo-line"><strong>1. Zakres prac:</strong> [wpisz zadania projektowe, pomiarowe lub wykonawcze]</li>
+              <li class="todo-line"><strong>2. Technologie:</strong> [wpisz poznane materiały lub metody budowlane]</li>
+              <li class="todo-line"><strong>3. Kompetencje:</strong> [wpisz efekty uczenia się uzyskane na praktykach]</li>
+            </ul>
+          </div>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/08-budownictwo-1.jpg" alt="Praktyki zawodowe uczniów profilu budownictwo w Grecji — zdjęcie 1"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praktyki zawodowe — Budownictwo (ujęcie 1)</span>
+                <code class="photo-file">zdjecia/08-budownictwo-1.jpg</code>
+              </div>
+              <figcaption>Uczniowie budownictwa na zajęciach praktycznych</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/08-budownictwo-2.jpg" alt="Praktyki zawodowe uczniów profilu budownictwo w Grecji — zdjęcie 2"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praktyki zawodowe — Budownictwo (ujęcie 2)</span>
+                <code class="photo-file">zdjecia/08-budownictwo-2.jpg</code>
+              </div>
+              <figcaption>Realizacja zadań terenowych i konstrukcyjnych</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 9: OZE (DO UZUPEŁNIENIA) -->
+      <article class="slide" id="slide-9" data-slide="9" data-section="praktyki" data-title="Odnawialne źródła energii — Praktyki zawodowe">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <div class="badge-group">
+                <span class="section-pill">Praktyki zawodowe • OZE</span>
+                <span class="section-pill section-pill--todo">Do uzupełnienia</span>
+              </div>
+              <span class="slide-counter-pill">Slajd 9 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Odnawialne źródła energii (OZE) — Praktyki zawodowe</h2>
+          </div>
+
+          <!-- UZUPEŁNIJ OPIS: OZE (zastąp pola poniżej 3-4 krótkimi punktami z programu stażu) -->
+          <div class="todo-box">
+            <p class="todo-title">Miejsce na opis praktyk profilu Odnawialne Źródła Energii (do uzupełnienia przed wydarzeniem):</p>
+            <ul class="todo-lines">
+              <li class="todo-line"><strong>1. Systemy OZE:</strong> [wpisz instalacje PV, solarne, pompy ciepła lub inne]</li>
+              <li class="todo-line"><strong>2. Montaż i pomiary:</strong> [wpisz zadania diagnostyczne i konfiguracyjne]</li>
+              <li class="todo-line"><strong>3. Kompetencje:</strong> [wpisz umiejętności zielonej transformacji]</li>
+            </ul>
+          </div>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/09-oze-1.jpg" alt="Praktyki zawodowe uczniów profilu odnawialne źródła energii w Grecji — zdjęcie 1"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praktyki zawodowe — profil OZE (ujęcie 1)</span>
+                <code class="photo-file">zdjecia/09-oze-1.jpg</code>
+              </div>
+              <figcaption>Zajęcia praktyczne z zakresu zielonej energii (OZE)</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/09-oze-2.jpg" alt="Praktyki zawodowe uczniów profilu odnawialne źródła energii w Grecji — zdjęcie 2"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Praktyki zawodowe — profil OZE (ujęcie 2)</span>
+                <code class="photo-file">zdjecia/09-oze-2.jpg</code>
+              </div>
+              <figcaption>Praca z instalacjami i urządzeniami OZE</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 10: REZULTATY I EUROPASS -->
+      <article class="slide" id="slide-10" data-slide="10" data-section="praktyki" data-title="Rezultaty praktyk i dokument Europass Mobilność">
+        <div class="slide-card slide-card--split">
+          <div class="slide-copy">
+            <div class="slide-head">
+              <div class="slide-meta-row">
+                <span class="section-pill">Praktyki zawodowe • Rezultaty VET</span>
+                <span class="slide-counter-pill">Slajd 10 / 17</span>
+              </div>
+              <h2 class="slide-title" tabindex="-1">Efekty uczenia się i Europass Mobilność</h2>
+              <p class="slide-lead">Co zyskali uczestnicy oraz szkoła dzięki dwutygodniowym praktykom?</p>
+            </div>
+
+            <ul class="stack-cards">
+              <li class="point-card">
+                <strong>Kompetencje zawodowe i cyfrowe</strong>
+                Praktyka na specjalistycznym sprzęcie i oprogramowaniu (PowerFleet, LEGO SPIKE Prime, warsztaty branżowe) oraz wdrożenie dobrych praktyk w szkole.
+              </li>
+              <li class="point-card">
+                <strong>Kompetencje językowe i społeczne</strong>
+                Przełamanie bariery komunikacji po angielsku, samodzielność, praca zespołowa oraz otwartość na środowisko międzynarodowe.
+              </li>
+              <li class="point-card">
+                <strong>Europass Mobilność i certyfikaty Olympus Education</strong>
+                Oficjalne europejskie potwierdzenie kwalifikacji zawodowych honorowane przez pracodawców w całej Unii Europejskiej.
+              </li>
+            </ul>
+          </div>
+
+          <div class="photo-grid photo-grid--stacked">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/10-certyfikaty-1.jpg" alt="Uroczyste wręczenie certyfikatów ukończenia praktyk Olympus Education"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Wręczenie certyfikatów praktyk Olympus Education</span>
+                <code class="photo-file">zdjecia/10-certyfikaty-1.jpg</code>
+              </div>
+              <figcaption>Gala wręczenia certyfikatów ukończenia stażu zagranicznego</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/10-europass-2.jpg" alt="Uczniowie z dyplomami i dokumentami Europass Mobilność"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Uczestnicy z certyfikatami i dokumentami Europass</span>
+                <code class="photo-file">zdjecia/10-europass-2.jpg</code>
+              </div>
+              <figcaption>Potwierdzenie nowych kompetencji w ramach systemu Europass</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ================================================================
+         PODSTRONA 2: KULTURA I REGION (SLAJDY 11–17)
+         ================================================================ -->
+    <div class="page-section" id="section-kultura" data-section="kultura" hidden>
+
+      <!-- SLAJD 11: DZIEŃ KULTUROWY — OCHI I STARY PANTALEIMON -->
+      <article class="slide" id="slide-11" data-slide="11" data-section="kultura" data-title="Dzień Kulturowy: Święto Ochi i Stary Pantaleimon">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Kultura i region • Tradycje</span>
+              <span class="slide-counter-pill">Slajd 11 / 17</span>
+            </div>
+            <h1 class="slide-title" id="heading-kultura" tabindex="-1">Dzień Kulturowy: Święto Ochi i Stary Pantaleimon</h1>
+            <p class="slide-lead">Greckie tradycje, historia i odkrywanie wyjątkowych miejsc regionu Pierii</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Dzień Ochi w Katerini</strong>
+              Udział w uroczystych obchodach jednego z najważniejszych greckich świąt narodowych — żywa lekcja historii i kultury kraju gospodarzy.
+            </li>
+            <li class="point-card">
+              <strong>Stary Pantaleimon (zbocza Olimpu)</strong>
+              Spacer po ponad 400-letniej górskiej wiosce: kamienne domy, brukowane uliczki, wiekowe platany i plac z kościołem św. Pantaleona.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/11-dzien-ochi-1.jpg" alt="Uroczyste obchody Dnia Ochi w Katerini"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Uroczyste obchody Święta Ochi w Katerini</span>
+                <code class="photo-file">zdjecia/11-dzien-ochi-1.jpg</code>
+              </div>
+              <figcaption>Obchody greckiego święta narodowego — Dzień Ochi w Katerini</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/11-stary-pantaleimon-2.jpg" alt="Kamienne domy i brukowane uliczki Starego Pantaleimonu na zboczach Olimpu"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Stary Pantaleimon — zabytkowa wioska na zboczach Olimpu</span>
+                <code class="photo-file">zdjecia/11-stary-pantaleimon-2.jpg</code>
+              </div>
+              <figcaption>Ponad 400-letnia architektura i plac w Starym Pantaleimonie</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 12: GRECKIE SMAKI, KOSMETYKI I TAŃCE -->
+      <article class="slide" id="slide-12" data-slide="12" data-section="kultura" data-title="Greckie smaki, naturalne kosmetyki i tradycyjne tańce">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Kultura i region • Zmysły i integracja</span>
+              <span class="slide-counter-pill">Slajd 12 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Greckie smaki, naturalne kosmetyki i tradycyjne tańce</h2>
+            <p class="slide-lead">Aromatyczna podróż przez lokalne produkty oraz wspólna integracja przy muzyce</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Greckie smaki i naturalne kosmetyki</strong>
+              Odkrywanie regionalnych zapachów, tradycyjnych przysmaków oraz sekretów naturalnej pielęgnacji opartej na greckiej florze.
+            </li>
+            <li class="point-card">
+              <strong>Greckie tańce i wspólna energia</strong>
+              Wieczór pełen tradycyjnej muzyki, nauki regionalnych kroków i radosnej integracji całej grupy projektowej.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/12-smaki-kosmetyki-1.jpg" alt="Prezentacja greckich smaków i naturalnych kosmetyków"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Tradycyjne greckie produkty, smaki i naturalne kosmetyki</span>
+                <code class="photo-file">zdjecia/12-smaki-kosmetyki-1.jpg</code>
+              </div>
+              <figcaption>Poznawanie lokalnych produktów, smaków i naturalnych kosmetyków</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/12-greckie-tance-2.jpg" alt="Uczniowie podczas wspólnych greckich tańców"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Wspólne greckie tańce przy tradycyjnej muzyce</span>
+                <code class="photo-file">zdjecia/12-greckie-tance-2.jpg</code>
+              </div>
+              <figcaption>Grecka muzyka, tradycyjne tańce i wspólna zabawa</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 13: SALONIKI -->
+      <article class="slide" id="slide-13" data-slide="13" data-section="kultura" data-title="Saloniki — Historia, architektura i klimat">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Kultura i region • Wycieczka kulturoznawcza</span>
+              <span class="slide-counter-pill">Slajd 13 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Saloniki — historia, architektura i śródziemnomorski klimat</h2>
+            <p class="slide-lead">Wyprawa do tętniącej życiem metropolii północnej Grecji</p>
+          </div>
+
+          <ul class="point-grid point-grid--3">
+            <li class="point-card">
+              <strong>Wielowiekowa historia</strong>
+              Poznawanie dziedzictwa antycznego i bizantyjskiego drugiego co do wielkości miasta Grecji.
+            </li>
+            <li class="point-card">
+              <strong>Wyjątkowa architektura</strong>
+              Spacer szlakiem charakterystycznych zabytków, placów oraz nadmorskiej promenady.
+            </li>
+            <li class="point-card">
+              <strong>Śródziemnomorski rytm</strong>
+              Doświadczenie miejskiej kultury, codziennego życia mieszkańców oraz greckiej gościnności.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/13-saloniki-1.jpg" alt="Zabytki i architektura Salonik podczas wycieczki grupy Erasmus+"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Architektura i historyczne miejsca w Salonikach</span>
+                <code class="photo-file">zdjecia/13-saloniki-1.jpg</code>
+              </div>
+              <figcaption>Historyczna zabudowa i zabytki Salonik</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/13-saloniki-2.jpg" alt="Uczniowie na nadmorskim bulwarze w Salonikach"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Spacer nadmorską promenadą i zdjęcia grupowe</span>
+                <code class="photo-file">zdjecia/13-saloniki-2.jpg</code>
+              </div>
+              <figcaption>Śródziemnomorski klimat nadmorskiej części Salonik</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 14: LITOCHORO I WĄWÓZ OLIMPU -->
+      <article class="slide" id="slide-14" data-slide="14" data-section="kultura" data-title="Litochoro i wąwóz u stóp Olimpu">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Kultura i region • Przyroda Olimpu</span>
+              <span class="slide-counter-pill">Slajd 14 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Litochoro i zachwycający wąwóz u stóp Olimpu</h2>
+            <p class="slide-lead">Bliskie spotkanie z legendarną górą bogów i dziką grecką przyrodą</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Miasteczko Litochoro</strong>
+              Urokliwa miejscowość położona bezpośrednio u podnóża masywu Olimpu — brama do najsłynniejszego szczytu Grecji.
+            </li>
+            <li class="point-card">
+              <strong>Wędrówka górskim wąwozem</strong>
+              Malownicza trasa pośród skalnych ścian, krystalicznych potoków i bujnej śródziemnomorskiej roślinności.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/14-litochoro-1.jpg" alt="Miasteczko Litochoro położone u stóp masywu Olimpu"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Litochoro i panorama masywu Olimpu</span>
+                <code class="photo-file">zdjecia/14-litochoro-1.jpg</code>
+              </div>
+              <figcaption>Litochoro położone u podnóża mitycznego Olimpu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/14-wawoz-olimp-2.jpg" alt="Górski wąwóz u stóp Olimpu podczas wycieczki przyrodniczej"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Wąwóz w górach Olimpu i górskie krajobrazy</span>
+                <code class="photo-file">zdjecia/14-wawoz-olimp-2.jpg</code>
+              </div>
+              <figcaption>Niezwykłe piękno greckiej przyrody w górskim wąwozie</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 15: METEORY -->
+      <article class="slide" id="slide-15" data-slide="15" data-section="kultura" data-title="Meteory — Spektakularny krajobraz Grecji">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Kultura i region • Dziedzictwo UNESCO</span>
+              <span class="slide-counter-pill">Slajd 15 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Meteory — jeden z najbardziej spektakularnych krajobrazów</h2>
+            <p class="slide-lead">Monumentalne skały i historyczne klasztory zawieszone między niebem a ziemią</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Niezwykłe formacje skalne</strong>
+              Podziwianie imponujących skalnych szczytów wznoszących się ponad równinę Tesalii — symbolu geograficznego Grecji.
+            </li>
+            <li class="point-card">
+              <strong>Dziedzictwo kulturowe</strong>
+              Poznanie historii prawosławnych klasztorów zbudowanych na szczytach skał oraz wyjątkowej panoramy regionu.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/15-meteory-1.jpg" alt="Widok na formacje skalne i klasztory w Meteorach"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Panorama skał i klasztorów w Meteorach</span>
+                <code class="photo-file">zdjecia/15-meteory-1.jpg</code>
+              </div>
+              <figcaption>Monumentalne skały i klasztory Meteorów</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/15-meteory-2.jpg" alt="Uczestnicy mobilności na punkcie widokowym w Meteorach"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Grupa uczniów na punkcie widokowym w Meteorach</span>
+                <code class="photo-file">zdjecia/15-meteory-2.jpg</code>
+              </div>
+              <figcaption>Wspólne ujęcie na tle zapierającej dech panoramy</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 16: SKIATHOS -->
+      <article class="slide" id="slide-16" data-slide="16" data-section="kultura" data-title="Rejs na Skiathos — Perła Morza Egejskiego">
+        <div class="slide-card">
+          <div class="slide-head">
+            <div class="slide-meta-row">
+              <span class="section-pill">Kultura i region • Wyspy Sporady</span>
+              <span class="slide-counter-pill">Slajd 16 / 17</span>
+            </div>
+            <h2 class="slide-title" tabindex="-1">Rejs na Skiathos — wyspa jak z pocztówki</h2>
+            <p class="slide-lead">Niezapomniana wyprawa morska po błękitnych wodach Morza Egejskiego</p>
+          </div>
+
+          <ul class="point-grid">
+            <li class="point-card">
+              <strong>Rejs po Morzu Egejskim</strong>
+              Wspólna morska podróż na malowniczą wyspę Skiathos, połączona z podziwianiem greckiego wybrzeża.
+            </li>
+            <li class="point-card">
+              <strong>Turkusowe zatoki i sosnowe wzgórza</strong>
+              Krystaliczna woda, zielone wzgórza porośnięte lasami piniowymi i wyjątkowy urok wyspiarskiego miasteczka.
+            </li>
+          </ul>
+
+          <div class="photo-grid">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/16-skiathos-rejs-1.jpg" alt="Rejs statkiem na wyspę Skiathos po Morzu Egejskim"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Rejs po turkusowych wodach Morza Egejskiego</span>
+                <code class="photo-file">zdjecia/16-skiathos-rejs-1.jpg</code>
+              </div>
+              <figcaption>Rejs na Skiathos — wspólne chwile na pokładzie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/16-skiathos-wyspa-2.jpg" alt="Malownicza zatoka i zielone wzgórza wyspy Skiathos"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Malownicze zatoki, sosnowe lasy i wyspa Skiathos</span>
+                <code class="photo-file">zdjecia/16-skiathos-wyspa-2.jpg</code>
+              </div>
+              <figcaption>Turkusowe zatoki i pocztówkowe widoki wyspy Skiathos</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAJD 17: PODSUMOWANIE, UPOWSZECHNIANIE I KLAUZULA UE -->
+      <article class="slide" id="slide-17" data-slide="17" data-section="kultura" data-title="Podsumowanie, upowszechnianie i podziękowania">
+        <div class="slide-card slide-card--split">
+          <div class="slide-copy">
+            <div class="slide-head">
+              <div class="slide-meta-row">
+                <span class="section-pill">Podsumowanie projektu • Upowszechnianie</span>
+                <span class="slide-counter-pill">Slajd 17 / 17</span>
+              </div>
+              <h2 class="slide-title" tabindex="-1">Podsumowanie i upowszechnianie rezultatów</h2>
+              <p class="slide-lead">Doświadczenia z Grecji procentują w Zgierskim Zespole Szkół Ponadpodstawowych im. Jana Pawła II!</p>
+            </div>
+
+            <ul class="stack-cards">
+              <li class="point-card">
+                <strong>Dzielimy się rezultatami (#ErasmusPlus • #ErasmusDays)</strong>
+                Szkolne wydarzenie podsumowujące, prezentacja dla młodszych roczników oraz publikacje na stronie i w mediach szkoły.
+              </li>
+              <li class="point-card">
+                <strong>Podziękowania</strong>
+                Dla 40 wspaniałych uczniów, opiekunów, dyrekcji szkoły oraz greckiego partnera <strong>Olympus Education</strong> za wzorową organizację staży.
+              </li>
+            </ul>
+
+            <div class="disclaimer-card">
+              <svg class="eu-flag eu-flag--footer" role="img" viewBox="0 0 270 180">
+                <title>Flaga Unii Europejskiej</title>
+                <rect width="270" height="180" fill="#003399"/>
+                <path fill="#FFCC00" d="M135.00,20.00 L137.25,26.91 L144.51,26.91 L138.63,31.18 L140.88,38.09 L135.00,33.82 L129.12,38.09 L131.37,31.18 L125.49,26.91 L132.75,26.91 Z M165.00,28.04 L167.25,34.95 L174.51,34.95 L168.63,39.22 L170.88,46.13 L165.00,41.86 L159.12,46.13 L161.37,39.22 L155.49,34.95 L162.75,34.95 Z M186.96,50.00 L189.21,56.91 L196.47,56.91 L190.59,61.18 L192.84,68.09 L186.96,63.82 L181.08,68.09 L183.33,61.18 L177.45,56.91 L184.72,56.91 Z M195.00,80.00 L197.25,86.91 L204.51,86.91 L198.63,91.18 L200.88,98.09 L195.00,93.82 L189.12,98.09 L191.37,91.18 L185.49,86.91 L192.75,86.91 Z M186.96,110.00 L189.21,116.91 L196.47,116.91 L190.59,121.18 L192.84,128.09 L186.96,123.82 L181.08,128.09 L183.33,121.18 L177.45,116.91 L184.72,116.91 Z M165.00,131.96 L167.25,138.87 L174.51,138.87 L168.63,143.14 L170.88,150.05 L165.00,145.78 L159.12,150.05 L161.37,143.14 L155.49,138.87 L162.75,138.87 Z M135.00,140.00 L137.25,146.91 L144.51,146.91 L138.63,151.18 L140.88,158.09 L135.00,153.82 L129.12,158.09 L131.37,151.18 L125.49,146.91 L132.75,146.91 Z M105.00,131.96 L107.25,138.87 L114.51,138.87 L108.63,143.14 L110.88,150.05 L105.00,145.78 L99.12,150.05 L101.37,143.14 L95.49,138.87 L102.75,138.87 Z M83.04,110.00 L85.28,116.91 L92.55,116.91 L86.67,121.18 L88.92,128.09 L83.04,123.82 L77.16,128.09 L79.41,121.18 L73.53,116.91 L80.79,116.91 Z M75.00,80.00 L77.25,86.91 L84.51,86.91 L78.63,91.18 L80.88,98.09 L75.00,93.82 L69.12,98.09 L71.37,91.18 L65.49,86.91 L72.75,86.91 Z M83.04,50.00 L85.28,56.91 L92.55,56.91 L86.67,61.18 L88.92,68.09 L83.04,63.82 L77.16,68.09 L79.41,61.18 L73.53,56.91 L80.79,56.91 Z M105.00,28.04 L107.25,34.95 L114.51,34.95 L108.63,39.22 L110.88,46.13 L105.00,41.86 L99.12,46.13 L101.37,39.22 L95.49,34.95 L102.75,34.95 Z"/>
+              </svg>
+              <p class="disclaimer-text">
+                <strong>Dofinansowane przez Unię Europejską.</strong> Wyrażone poglądy i opinie są jednak wyłącznie opiniami autora lub autorów i niekoniecznie odzwierciedlają poglądy i opinie Unii Europejskiej ani Fundacji Rozwoju Systemu Edukacji – Narodowej Agencji Programu Erasmus+. Unia Europejska ani podmiot udzielający dotacji nie ponoszą za nie odpowiedzialności.
+              </p>
+            </div>
+          </div>
+
+          <div class="photo-grid photo-grid--stacked">
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/17-podsumowanie-1.jpg" alt="Pożegnalne zdjęcie grupowe uczestników mobilności w Grecji"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Wspólne wspomnienie całej grupy z wyjazdu</span>
+                <code class="photo-file">zdjecia/17-podsumowanie-1.jpg</code>
+              </div>
+              <figcaption>Grecja 2026 — wspomnienia, które zostają na lata</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
+              <!-- <img src="zdjecia/17-event-szkolny-2.jpg" alt="Szkolny event podsumowujący mobilność w ZZSP im. Jana Pawła II w Zgierzu"> -->
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Wydarzenie szkolne / wystawa podsumowująca w Zgierzu</span>
+                <code class="photo-file">zdjecia/17-event-szkolny-2.jpg</code>
+              </div>
+              <figcaption>Upowszechnianie rezultatów w ZZSP w Zgierzu</figcaption>
+            </figure>
+          
+            <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
+            <figure class="photo-slot">
+              <img src="zdjecia/nazwa-pliku-3.jpg" alt="Opis zdjęcia">
+              <figcaption>Podpis kolejnego zdjęcia</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ================= STOPKA W TRYBIE STRONY ================= -->
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-eu">
+        <svg class="eu-flag eu-flag--footer" role="img" viewBox="0 0 270 180">
+          <title>Flaga Unii Europejskiej</title>
+          <rect width="270" height="180" fill="#003399"/>
+          <path fill="#FFCC00" d="M135.00,20.00 L137.25,26.91 L144.51,26.91 L138.63,31.18 L140.88,38.09 L135.00,33.82 L129.12,38.09 L131.37,31.18 L125.49,26.91 L132.75,26.91 Z M165.00,28.04 L167.25,34.95 L174.51,34.95 L168.63,39.22 L170.88,46.13 L165.00,41.86 L159.12,46.13 L161.37,39.22 L155.49,34.95 L162.75,34.95 Z M186.96,50.00 L189.21,56.91 L196.47,56.91 L190.59,61.18 L192.84,68.09 L186.96,63.82 L181.08,68.09 L183.33,61.18 L177.45,56.91 L184.72,56.91 Z M195.00,80.00 L197.25,86.91 L204.51,86.91 L198.63,91.18 L200.88,98.09 L195.00,93.82 L189.12,98.09 L191.37,91.18 L185.49,86.91 L192.75,86.91 Z M186.96,110.00 L189.21,116.91 L196.47,116.91 L190.59,121.18 L192.84,128.09 L186.96,123.82 L181.08,128.09 L183.33,121.18 L177.45,116.91 L184.72,116.91 Z M165.00,131.96 L167.25,138.87 L174.51,138.87 L168.63,143.14 L170.88,150.05 L165.00,145.78 L159.12,150.05 L161.37,143.14 L155.49,138.87 L162.75,138.87 Z M135.00,140.00 L137.25,146.91 L144.51,146.91 L138.63,151.18 L140.88,158.09 L135.00,153.82 L129.12,158.09 L131.37,151.18 L125.49,146.91 L132.75,146.91 Z M105.00,131.96 L107.25,138.87 L114.51,138.87 L108.63,143.14 L110.88,150.05 L105.00,145.78 L99.12,150.05 L101.37,143.14 L95.49,138.87 L102.75,138.87 Z M83.04,110.00 L85.28,116.91 L92.55,116.91 L86.67,121.18 L88.92,128.09 L83.04,123.82 L77.16,128.09 L79.41,121.18 L73.53,116.91 L80.79,116.91 Z M75.00,80.00 L77.25,86.91 L84.51,86.91 L78.63,91.18 L80.88,98.09 L75.00,93.82 L69.12,98.09 L71.37,91.18 L65.49,86.91 L72.75,86.91 Z M83.04,50.00 L85.28,56.91 L92.55,56.91 L86.67,61.18 L88.92,68.09 L83.04,63.82 L77.16,68.09 L79.41,61.18 L73.53,56.91 L80.79,56.91 Z M105.00,28.04 L107.25,34.95 L114.51,34.95 L108.63,39.22 L110.88,46.13 L105.00,41.86 L99.12,46.13 L101.37,39.22 L95.49,34.95 L102.75,34.95 Z"/>
+        </svg>
+        <p>
+          <strong>Sfinansowane ze środków Unii Europejskiej.</strong> Wyrażone poglądy i opinie są jednak wyłącznie opiniami autora lub autorów i niekoniecznie odzwierciedlają poglądy i opinie Unii Europejskiej ani Fundacji Rozwoju Systemu Edukacji – Narodowej Agencji Programu Erasmus+. Unia Europejska ani podmiot udzielający dotacji nie ponoszą za nie odpowiedzialności.
+        </p>
+      </div>
+      <button type="button" class="btn-switch-section" id="footer-switch-btn">
+        Przejdź do: Kultura i region →
+      </button>
+    </footer>
+  </main>
+
+  <!-- ================= DOLNY PASEK STEROWANIA PREZENTACJĄ (HUD) ================= -->
+  <div class="presenter-hud" id="presenter-hud" hidden>
+    <div class="hud-progress" aria-hidden="true">
+      <div class="hud-progress-fill" id="hud-progress-fill"></div>
+    </div>
+
+    <div class="hud-left">
+      <span class="hud-section-badge" id="hud-section-badge">Praktyki zawodowe</span>
+      <button type="button" class="hud-btn" id="hud-jump-praktyki" title="Skok do początku sekcji Praktyki (klawisz 1)">1. Praktyki</button>
+      <button type="button" class="hud-btn" id="hud-jump-kultura" title="Skok do początku sekcji Kultura (klawisz 2)">2. Kultura</button>
+    </div>
+
+    <nav class="hud-center" aria-label="Sterowanie pokazem slajdów">
+      <button type="button" class="hud-btn" id="hud-prev" aria-label="Poprzedni slajd">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Poprzedni
+      </button>
+      <span class="hud-counter" id="hud-counter">1 / 17</span>
+      <button type="button" class="hud-btn" id="hud-next" aria-label="Następny slajd">
+        Następny
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </nav>
+
+    <div class="hud-right">
+      <span class="hud-hint">Klawisze: ← → / Spacja / Esc</span>
+      <button type="button" class="hud-btn" id="hud-fullscreen" aria-label="Przełącz pełny ekran">Pełny ekran (F)</button>
+      <button type="button" class="hud-btn" id="hud-exit">Zakończ (Esc)</button>
+    </div>
+  </div>
+
+  <!-- ================= DUŻY PODGLĄD ZDJĘĆ (LIGHTBOX) ================= -->
+  <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <header class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightbox-counter">Zdjęcie 1 z 2</span>
+          <h2 class="lightbox-title" id="lightbox-title">Podgląd zdjęcia</h2>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Zamknij duży podgląd zdjęcia">
+          ✕ Zamknij (Esc)
+        </button>
+      </header>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Poprzednie zdjęcie w galerii">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" hidden>
+          <div class="lightbox-empty" id="lightbox-empty" hidden>
+            <svg class="lightbox-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+            <p class="lightbox-empty-hint" id="lightbox-empty-hint"></p>
+            <code class="lightbox-empty-file" id="lightbox-empty-file"></code>
+            <p class="lightbox-empty-note">Zapisz fotografię w folderze <code>zdjecia/</code> i odkomentuj tag <code>&lt;img&gt;</code> w pliku <code>index.html</code>, aby zobaczyć ją na pełnym ekranie.</p>
+          </div>
+          <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+        </figure>
+
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Następne zdjęcie w galerii">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <nav class="lightbox-thumbs" id="lightbox-thumbs" aria-label="Zdjęcia na bieżącym slajdzie"></nav>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const deck = document.getElementById('deck');
+      const skipLink = document.getElementById('skip-link');
+      const announcer = document.getElementById('slide-announcer');
+
+      const sectionPraktyki = document.getElementById('section-praktyki');
+      const sectionKultura = document.getElementById('section-kultura');
+      const tabPraktyki = document.getElementById('tab-praktyki');
+      const tabKultura = document.getElementById('tab-kultura');
+      const footerSwitchBtn = document.getElementById('footer-switch-btn');
+
+      const dotList = document.getElementById('dot-list');
+      const btnPresent = document.getElementById('btn-present');
+      const presenterHud = document.getElementById('presenter-hud');
+      const hudProgressFill = document.getElementById('hud-progress-fill');
+      const hudSectionBadge = document.getElementById('hud-section-badge');
+      const hudCounter = document.getElementById('hud-counter');
+      const hudPrev = document.getElementById('hud-prev');
+      const hudNext = document.getElementById('hud-next');
+      const hudJumpPraktyki = document.getElementById('hud-jump-praktyki');
+      const hudJumpKultura = document.getElementById('hud-jump-kultura');
+      const hudFullscreen = document.getElementById('hud-fullscreen');
+      const hudExit = document.getElementById('hud-exit');
+
+      const lightbox = document.getElementById('photo-lightbox');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxEmpty = document.getElementById('lightbox-empty');
+      const lightboxEmptyHint = document.getElementById('lightbox-empty-hint');
+      const lightboxEmptyFile = document.getElementById('lightbox-empty-file');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxThumbs = document.getElementById('lightbox-thumbs');
+
+      const allSlides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = allSlides.length;
+
+      let activeSection = 'praktyki';
+      let currentSlideIndex = 0; // 0 .. 16
+      let isPresenting = false;
+      let snapObserver = null;
+      let suppressSnapSyncUntil = 0;
+
+      let lightboxSlots = [];
+      let lightboxIndex = 0;
+
+      /**
+       * Sprawdza obsługę przejść CSS właściwości `display` (np. Firefox 129+ parsuje
+       * `transition-behavior: allow-discrete`, ale nie animuje `display`).
+       */
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+          return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function supportsTopLayerExit() {
+        return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+      }
+
+      async function closeTopLayer(element) {
+        if (!element.open || element.hasAttribute('data-closing')) return;
+        if (!supportsTopLayerExit()) {
+          element.setAttribute('data-closing', '');
+          const animations = element.getAnimations({ subtree: true });
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map((a) => a.finished)),
+              new Promise((resolve) => setTimeout(resolve, 600))
+            ]);
+          }
+          if (!element.hasAttribute('data-closing')) return;
+          element.removeAttribute('data-closing');
+        }
+        element.close();
+      }
+
+      /* Fallback light-dismiss dla przeglądarek bez atrybutu closedby="any" */
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        lightbox.addEventListener('click', (event) => {
+          if (event.target !== lightbox) return;
+          const rect = lightbox.getBoundingClientRect();
+          const isDialogContent = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (isDialogContent) return;
+          closeTopLayer(lightbox);
+        });
+      }
+
+      lightbox.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeTopLayer(lightbox);
+      });
+
+      function showLightboxPhoto(index) {
+        if (!lightboxSlots.length) return;
+        const count = lightboxSlots.length;
+        lightboxIndex = ((index % count) + count) % count;
+        const slot = lightboxSlots[lightboxIndex];
+
+        const img = slot.querySelector(':scope > img');
+        const caption = slot.querySelector(':scope > figcaption')?.textContent?.trim() || '';
+        const hint = slot.querySelector('.photo-hint')?.textContent?.trim() || 'Miejsce na fotografię';
+        const file = slot.querySelector('.photo-file')?.textContent?.trim() || 'zdjecia/...';
+
+        lightboxCounter.textContent = `Zdjęcie ${lightboxIndex + 1} z ${count}`;
+        lightboxCaption.textContent = caption;
+
+        if (img && img.getAttribute('src')) {
+          lightboxImg.src = img.currentSrc || img.getAttribute('src');
+          lightboxImg.alt = img.getAttribute('alt') || caption || hint;
+          lightboxImg.hidden = false;
+          lightboxEmpty.hidden = true;
+        } else {
+          lightboxImg.hidden = true;
+          lightboxImg.removeAttribute('src');
+          lightboxEmptyHint.textContent = hint;
+          lightboxEmptyFile.textContent = file;
+          lightboxEmpty.hidden = false;
+        }
+
+        const multiple = count > 1;
+        lightboxPrev.disabled = !multiple;
+        lightboxNext.disabled = !multiple;
+
+        Array.from(lightboxThumbs.children).forEach((btn, idx) => {
+          if (idx === lightboxIndex) {
+            btn.setAttribute('aria-current', 'true');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function buildLightboxThumbs() {
+        lightboxThumbs.innerHTML = '';
+        lightboxSlots.forEach((slot, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lightbox-thumb';
+          const img = slot.querySelector(':scope > img');
+          const label = slot.querySelector(':scope > figcaption')?.textContent?.trim() || `Zdjęcie ${idx + 1}`;
+          btn.setAttribute('aria-label', `Pokaż zdjęcie ${idx + 1}: ${label}`);
+          if (img && img.getAttribute('src')) {
+            const thumbImg = document.createElement('img');
+            thumbImg.src = img.getAttribute('src');
+            thumbImg.alt = '';
+            btn.appendChild(thumbImg);
+          }
+          const span = document.createElement('span');
+          span.textContent = `${idx + 1}`;
+          btn.appendChild(span);
+          btn.addEventListener('click', () => showLightboxPhoto(idx));
+          lightboxThumbs.appendChild(btn);
+        });
+      }
+
+      function openLightbox(slideEl, photoIndex = 0) {
+        if (!slideEl) return;
+        lightboxSlots = Array.from(slideEl.querySelectorAll('.photo-slot'));
+        if (!lightboxSlots.length) return;
+        lightboxTitle.textContent = slideEl.dataset.title || 'Podgląd galerii';
+        buildLightboxThumbs();
+        showLightboxPhoto(photoIndex);
+        if (!lightbox.open) {
+          lightbox.showModal();
+        }
+      }
+
+      lightboxPrev.addEventListener('click', () => showLightboxPhoto(lightboxIndex - 1));
+      lightboxNext.addEventListener('click', () => showLightboxPhoto(lightboxIndex + 1));
+      lightboxClose.addEventListener('click', () => closeTopLayer(lightbox));
+
+      /**
+       * Inicjalizuje przyciski powiększenia na każdym slocie oraz automatyczne
+       * przełączanie par zdjęć (galeria), jeśli slajd ma więcej niż 2 zdjęcia.
+       */
+      function initSlideGalleries() {
+        allSlides.forEach((slideEl) => {
+          const grid = slideEl.querySelector('.photo-grid');
+          if (!grid) return;
+          const slots = Array.from(grid.querySelectorAll(':scope > .photo-slot'));
+
+          slots.forEach((slot, idx) => {
+            if (slot.querySelector(':scope > img')) {
+              slot.classList.add('has-photo');
+            }
+            if (!slot.querySelector(':scope > .photo-open-btn')) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'photo-open-btn';
+              const captionText = slot.querySelector(':scope > figcaption')?.textContent?.trim()
+                || slot.querySelector('.photo-hint')?.textContent?.trim()
+                || `Zdjęcie ${idx + 1}`;
+              btn.setAttribute('aria-label', `Powiększ zdjęcie: ${captionText}`);
+              btn.innerHTML = '<span class="photo-zoom-pill" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>Powiększ</span>';
+              btn.addEventListener('click', () => openLightbox(slideEl, idx));
+              slot.appendChild(btn);
+            }
+          });
+
+          const existingPager = slideEl.querySelector('.gallery-pager');
+          if (slots.length <= 2) {
+            slots.forEach((s) => { s.hidden = false; });
+            if (existingPager) existingPager.remove();
+            return;
+          }
+
+          let stage = grid.closest('.photo-stage');
+          if (!stage) {
+            stage = document.createElement('div');
+            stage.className = 'photo-stage';
+            grid.parentNode.insertBefore(stage, grid);
+            stage.appendChild(grid);
+          }
+
+          let pager = stage.querySelector(':scope > .gallery-pager');
+          if (!pager) {
+            pager = document.createElement('div');
+            pager.className = 'gallery-pager';
+            pager.innerHTML = `
+              <div class="gallery-pager-controls">
+                <button type="button" class="gallery-pager-btn" data-gallery-prev aria-label="Poprzednie zdjęcia">‹ Poprzednie</button>
+                <span class="gallery-pager-info" data-gallery-info></span>
+                <button type="button" class="gallery-pager-btn" data-gallery-next aria-label="Następne zdjęcia">Następne ›</button>
+              </div>
+              <button type="button" class="gallery-pager-btn gallery-pager-btn--open" data-gallery-open></button>
+            `;
+            stage.appendChild(pager);
+          }
+
+          const prevBtn = pager.querySelector('[data-gallery-prev]');
+          const nextBtn = pager.querySelector('[data-gallery-next]');
+          const infoEl = pager.querySelector('[data-gallery-info]');
+          const openBtn = pager.querySelector('[data-gallery-open]');
+
+          const pageCount = Math.ceil(slots.length / 2);
+          let currentPage = 0;
+
+          function renderGalleryPage(nextPage, animate = false) {
+            currentPage = Math.max(0, Math.min(pageCount - 1, nextPage));
+            const start = currentPage * 2;
+            const end = Math.min(start + 2, slots.length);
+            slots.forEach((slot, i) => {
+              const visible = i >= start && i < end;
+              slot.hidden = !visible;
+              slot.classList.remove('is-pair-entering');
+              if (visible && animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                void slot.offsetWidth;
+                slot.classList.add('is-pair-entering');
+              }
+            });
+            infoEl.textContent = `Zdjęcia ${start + 1}–${end} z ${slots.length}`;
+            openBtn.textContent = `Galeria (${slots.length})`;
+            openBtn.setAttribute('aria-label', `Otwórz pełną galerię slajdu (${slots.length} zdjęć)`);
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= pageCount - 1;
+          }
+
+          prevBtn.onclick = () => renderGalleryPage(currentPage - 1, true);
+          nextBtn.onclick = () => renderGalleryPage(currentPage + 1, true);
+          openBtn.onclick = () => openLightbox(slideEl, currentPage * 2);
+
+          renderGalleryPage(0, false);
+        });
+      }
+
+      window.refreshSlideGalleries = initSlideGalleries;
+      initSlideGalleries();
+
+      function triggerSlideEntrance(slideEl, direction = 'forward') {
+        if (!slideEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        slideEl.classList.remove('anim-enter-forward', 'anim-enter-backward');
+        void slideEl.offsetWidth;
+        slideEl.classList.add(direction === 'backward' ? 'anim-enter-backward' : 'anim-enter-forward');
+      }
+
+      /**
+       * Bezpieczne przejście z kierunkowym View Transitions API (progressive enhancement).
+       * Gdy API nie jest wspierane, natychmiast aktualizuje DOM bez animacji.
+       */
+      function navigateWithTransition(updateDOM, direction) {
+        if (!document.startViewTransition) {
+          updateDOM();
+          return;
+        }
+        try {
+          document.startViewTransition({
+            update: updateDOM,
+            types: [direction]
+          });
+        } catch {
+          updateDOM();
+        }
+      }
+
+      function announce(text) {
+        if (!announcer) return;
+        announcer.textContent = '';
+        requestAnimationFrame(() => {
+          announcer.textContent = text;
+        });
+      }
+
+      function updateDocumentTitle(sectionName, slideTitle) {
+        if (isPresenting && slideTitle) {
+          document.title = `${slideTitle} | Prezentacja Erasmus+ Grecja 2026`;
+        } else {
+          const label = sectionName === 'kultura' ? 'Kultura i region' : 'Praktyki zawodowe';
+          document.title = `${label} | Erasmus+ Grecja 2026 — ZZSP Zgierz`;
+        }
+      }
+
+      function getSectionSlides(sectionName) {
+        return allSlides.filter((slide) => slide.dataset.section === sectionName);
+      }
+
+      function rebuildDotNavigation(sectionName, activeSlideId = null) {
+        const slides = getSectionSlides(sectionName);
+        const fallbackId = slides[0]?.id;
+        const targetId = activeSlideId || fallbackId;
+        dotList.innerHTML = '';
+        slides.forEach((slide) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.className = 'dot-link';
+          a.href = `#${slide.id}`;
+          a.dataset.slideId = slide.id;
+          a.setAttribute('aria-label', `Slajd ${slide.dataset.slide}: ${slide.dataset.title || ''}`);
+          if (slide.id === targetId) {
+            a.setAttribute('aria-current', 'location');
+          }
+          const pip = document.createElement('span');
+          pip.className = 'dot-pip';
+          pip.setAttribute('aria-hidden', 'true');
+          a.appendChild(pip);
+          li.appendChild(a);
+          dotList.appendChild(li);
+        });
+      }
+
+      function setActiveDot(slideId) {
+        const links = dotList.querySelectorAll('.dot-link');
+        links.forEach((link) => {
+          if (link.dataset.slideId === slideId) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        const idx = allSlides.findIndex((s) => s.id === slideId);
+        if (idx !== -1 && !isPresenting) {
+          currentSlideIndex = idx;
+        }
+      }
+
+      /* Synchronizacja stanu scroll snap (scrollsnapchange + fallback IntersectionObserver) */
+      function setupScrollSync() {
+        if (snapObserver) {
+          snapObserver.disconnect();
+          snapObserver = null;
+        }
+        if ('onscrollsnapchange' in HTMLElement.prototype) {
+          return;
+        }
+        const visibleSlides = getSectionSlides(activeSection);
+        snapObserver = new IntersectionObserver(
+          () => {
+            if (isPresenting || performance.now() < suppressSnapSyncUntil) return;
+            const scrollportTop = deck.getBoundingClientRect().top + deck.clientTop;
+            const topEntry = visibleSlides.reduce((currentTop, slide) => {
+              const { bottom } = slide.getBoundingClientRect();
+              if (bottom <= scrollportTop + 12) return currentTop;
+              if (!currentTop) return slide;
+              return bottom < currentTop.getBoundingClientRect().bottom ? slide : currentTop;
+            }, undefined);
+            if (topEntry) {
+              setActiveDot(topEntry.id);
+            }
+          },
+          {
+            root: deck,
+            rootMargin: '-1px 0px 0px 0px',
+            threshold: [0, 0.5, 0.9]
+          }
+        );
+        visibleSlides.forEach((slide) => snapObserver.observe(slide));
+      }
+
+      if ('onscrollsnapchange' in HTMLElement.prototype) {
+        deck.addEventListener('scrollsnapchange', (event) => {
+          if (isPresenting || performance.now() < suppressSnapSyncUntil) return;
+          const snappedSlide = event.snapTargetBlock;
+          if (snappedSlide && snappedSlide.id) {
+            setActiveDot(snappedSlide.id);
+          }
+        });
+      }
+
+      function scrollSlideInDeck(target, smooth = false) {
+        if (!target) return;
+        const shouldSmooth = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = target.getBoundingClientRect().top - deck.getBoundingClientRect().top + deck.scrollTop;
+        if (!shouldSmooth) {
+          deck.style.scrollBehavior = 'auto';
+          deck.scrollTop = top;
+          requestAnimationFrame(() => {
+            deck.style.scrollBehavior = '';
+          });
+        } else {
+          deck.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+
+      dotList.addEventListener('click', (event) => {
+        const link = event.target.closest('.dot-link');
+        if (!link) return;
+        event.preventDefault();
+        const target = document.getElementById(link.dataset.slideId);
+        if (target) {
+          const targetIdx = allSlides.indexOf(target);
+          const direction = targetIdx >= currentSlideIndex ? 'forward' : 'backward';
+          setActiveDot(target.id);
+          scrollSlideInDeck(target, true);
+          triggerSlideEntrance(target, direction);
+          const heading = target.querySelector('h1, h2');
+          heading?.focus({ preventScroll: true });
+        }
+      });
+
+      function applySectionState(targetSection, initialSlideId = null) {
+        activeSection = targetSection;
+        body.dataset.activeSection = targetSection;
+
+        const isKultura = targetSection === 'kultura';
+        sectionPraktyki.hidden = isKultura;
+        sectionKultura.hidden = !isKultura;
+
+        allSlides.forEach((slide) => {
+          slide.hidden = false;
+        });
+
+        if (isKultura) {
+          tabKultura.setAttribute('aria-current', 'page');
+          tabPraktyki.removeAttribute('aria-current');
+          skipLink.setAttribute('href', '#heading-kultura');
+          footerSwitchBtn.textContent = '← Wróć do: Praktyki zawodowe';
+          currentSlideIndex = 10; // Slajd 11 (indeks 10)
+        } else {
+          tabPraktyki.setAttribute('aria-current', 'page');
+          tabKultura.removeAttribute('aria-current');
+          skipLink.setAttribute('href', '#heading-praktyki');
+          footerSwitchBtn.textContent = 'Przejdź do: Kultura i region →';
+          currentSlideIndex = 0; // Slajd 1 (indeks 0)
+        }
+
+        rebuildDotNavigation(targetSection, initialSlideId);
+        setupScrollSync();
+
+        const targetEl = initialSlideId ? document.getElementById(initialSlideId) : null;
+        if (targetEl) {
+          setActiveDot(initialSlideId);
+          scrollSlideInDeck(targetEl, false);
+        } else {
+          deck.style.scrollBehavior = 'auto';
+          deck.scrollTop = 0;
+          requestAnimationFrame(() => {
+            deck.style.scrollBehavior = '';
+          });
+        }
+        window.scrollTo(0, 0);
+        updateDocumentTitle(targetSection);
+
+        if (location.hash !== `#${targetSection}`) {
+          history.replaceState(null, '', `#${targetSection}`);
+        }
+      }
+
+      function switchSection(targetSection) {
+        if (targetSection === activeSection && !isPresenting) return;
+        const direction = targetSection === 'kultura' ? 'forward' : 'backward';
+        navigateWithTransition(() => {
+          applySectionState(targetSection);
+          triggerSlideEntrance(allSlides[currentSlideIndex], direction);
+        }, direction);
+        announce(targetSection === 'kultura' ? 'Sekcja: Kultura i region, 7 slajdów.' : 'Sekcja: Praktyki zawodowe, 10 slajdów.');
+      }
+
+      tabPraktyki.addEventListener('click', () => switchSection('praktyki'));
+      tabKultura.addEventListener('click', () => switchSection('kultura'));
+      footerSwitchBtn.addEventListener('click', () => {
+        switchSection(activeSection === 'praktyki' ? 'kultura' : 'praktyki');
+      });
+
+      /* ================= TRYB PREZENTACJI ================= */
+      function renderPresentationSlide(index) {
+        currentSlideIndex = Math.max(0, Math.min(totalSlides - 1, index));
+        const activeSlide = allSlides[currentSlideIndex];
+        const sec = activeSlide.dataset.section;
+        activeSection = sec;
+        body.dataset.activeSection = sec;
+
+        // Oba kontenery sekcji aktywne w trybie prezentacji, widoczny wyłącznie jeden bieżący slajd
+        sectionPraktyki.hidden = false;
+        sectionKultura.hidden = false;
+        allSlides.forEach((slide, idx) => {
+          slide.hidden = idx !== currentSlideIndex;
+        });
+
+        const slideNumber = currentSlideIndex + 1;
+        hudCounter.textContent = `${slideNumber} / ${totalSlides}`;
+        hudProgressFill.style.width = `${(slideNumber / totalSlides) * 100}%`;
+        hudSectionBadge.textContent = sec === 'kultura' ? 'Kultura i region' : 'Praktyki zawodowe';
+        hudJumpPraktyki.classList.toggle('hud-btn--active', sec === 'praktyki');
+        hudJumpKultura.classList.toggle('hud-btn--active', sec === 'kultura');
+
+        hudPrev.disabled = currentSlideIndex === 0;
+        hudNext.disabled = currentSlideIndex === totalSlides - 1;
+
+        updateDocumentTitle(sec, activeSlide.dataset.title);
+        announce(`Slajd ${slideNumber} z ${totalSlides}: ${activeSlide.dataset.title || ''}`);
+      }
+
+      function goToSlide(nextIndex) {
+        if (nextIndex < 0 || nextIndex >= totalSlides || nextIndex === currentSlideIndex) return;
+        const direction = nextIndex > currentSlideIndex ? 'forward' : 'backward';
+        navigateWithTransition(() => {
+          renderPresentationSlide(nextIndex);
+          triggerSlideEntrance(allSlides[nextIndex], direction);
+        }, direction);
+      }
+
+      function enterPresentationMode(startIndex = currentSlideIndex) {
+        if (isPresenting) return;
+        isPresenting = true;
+        body.classList.add('is-presenting');
+        presenterHud.hidden = false;
+        skipLink.setAttribute('href', '#deck');
+        renderPresentationSlide(startIndex);
+        triggerSlideEntrance(allSlides[currentSlideIndex], 'forward');
+        deck.focus({ preventScroll: true });
+
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      }
+
+      function exitPresentationMode() {
+        if (!isPresenting) return;
+        if (lightbox.open) {
+          closeTopLayer(lightbox);
+        }
+        const targetSlide = allSlides[currentSlideIndex];
+        const targetSection = targetSlide ? targetSlide.dataset.section : 'praktyki';
+        const savedSlideId = targetSlide?.id || null;
+
+        isPresenting = false;
+        suppressSnapSyncUntil = performance.now() + 300;
+        body.classList.remove('is-presenting');
+        presenterHud.hidden = true;
+
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+
+        applySectionState(targetSection, savedSlideId);
+        btnPresent.focus({ preventScroll: true });
+        announce('Zakończono tryb prezentacji. Powrót do widoku strony.');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      btnPresent.addEventListener('click', () => enterPresentationMode(currentSlideIndex));
+      hudPrev.addEventListener('click', () => goToSlide(currentSlideIndex - 1));
+      hudNext.addEventListener('click', () => goToSlide(currentSlideIndex + 1));
+      hudJumpPraktyki.addEventListener('click', () => goToSlide(0));
+      hudJumpKultura.addEventListener('click', () => goToSlide(10));
+      hudFullscreen.addEventListener('click', toggleFullscreen);
+      hudExit.addEventListener('click', exitPresentationMode);
+
+      /* Klawiatura w Lightboxie, trybie prezentacji oraz skróty globalne */
+      document.addEventListener('keydown', (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        if (lightbox.open) {
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            showLightboxPhoto(lightboxIndex + 1);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            showLightboxPhoto(lightboxIndex - 1);
+          }
+          return;
+        }
+
+        const tag = event.target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || event.target?.isContentEditable) return;
+
+        if (!isPresenting) {
+          if (event.key === 'p' || event.key === 'P') {
+            event.preventDefault();
+            enterPresentationMode(currentSlideIndex);
+          }
+          return;
+        }
+
+        switch (event.key) {
+          case 'ArrowRight':
+          case 'ArrowDown':
+          case 'PageDown':
+            event.preventDefault();
+            goToSlide(currentSlideIndex + 1);
+            break;
+          case ' ':
+            if (tag !== 'BUTTON' && tag !== 'A') {
+              event.preventDefault();
+              goToSlide(currentSlideIndex + 1);
+            }
+            break;
+          case 'ArrowLeft':
+          case 'ArrowUp':
+          case 'PageUp':
+            event.preventDefault();
+            goToSlide(currentSlideIndex - 1);
+            break;
+          case 'Home':
+            event.preventDefault();
+            goToSlide(0);
+            break;
+          case 'End':
+            event.preventDefault();
+            goToSlide(totalSlides - 1);
+            break;
+          case '1':
+            event.preventDefault();
+            goToSlide(0);
+            break;
+          case '2':
+            event.preventDefault();
+            goToSlide(10);
+            break;
+          case 'f':
+          case 'F':
+            event.preventDefault();
+            toggleFullscreen();
+            break;
+          case 'Escape':
+            event.preventDefault();
+            exitPresentationMode();
+            break;
+        }
+      });
+
+      /* Inicjalizacja na podstawie adresu URL (#kultura lub #praktyki) */
+      const initialSection = location.hash === '#kultura' ? 'kultura' : 'praktyki';
+      applySectionState(initialSection);
+    })();
+  </script>
+</body>
+</html>

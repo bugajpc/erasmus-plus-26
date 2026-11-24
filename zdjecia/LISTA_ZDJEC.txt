@@ -1,0 +1,107 @@
+LISTA ZDJĘĆ DO PREZENTACJI ERASMUS+ GRECJA 2026
+Zgierski Zespół Szkół Ponadpodstawowych im. Jana Pawła II w Zgierzu
+=======================================================================
+
+INSTRUKCJA WKLEJANIA ZDJĘĆ (3 PROSTE KROKI):
+1. Skopiuj wybrane zdjęcia do tego folderu (`zdjecia/`) i nadaj im nazwy
+   z poniższej listy (lub zachowaj własne nazwy).
+2. Otwórz plik `index.html` w dowolnym edytorze tekstu (np. Notatnik, VS Code).
+3. Znajdź wybrane miejsce (np. `03-robotyka-1.jpg`) i usuń znaczniki komentarza
+   `<!--` przed `<img ...>` oraz `-->` po nim. Jeśli Twoje zdjęcie ma inną nazwę
+   lub rozszerzenie (np. `.png`, `.webp`), popraw je w atrybucie `src="..."`.
+
+Przykład:
+  PRZED: <!-- <img src="zdjecia/03-robotyka-1.jpg" alt="..."> -->
+  PO:    <img src="zdjecia/03-robotyka-1.jpg" alt="...">
+
+JAK DODAĆ WIĘCEJ NIŻ 2 ZDJĘCIA NA SLAJD (GALERIA):
+- Domyślnie na każdym slajdzie widoczne są 2 miejsca na zdjęcia.
+- Jeśli w danej sekcji masz np. 3, 4 lub 6 zdjęć, skopiuj blok:
+    <figure class="photo-slot">
+      <img src="zdjecia/twoje-zdjecie-3.jpg" alt="Opis zdjęcia">
+      <figcaption>Podpis zdjęcia</figcaption>
+    </figure>
+  i wklej go w pliku `index.html` wewnątrz `<div class="photo-grid">` pod 2. zdjęciem (w miejscu komentarza `DODAJ WIĘCEJ ZDJĘĆ`).
+- Strona automatycznie zachowa po 2 widoczne zdjęcia naraz oraz wyświetli przyciski przełączania par (`‹ Poprzednie` / `Następne ›`) i pełnoekranowy podgląd galerii (Lightbox) po kliknięciu dowolnego zdjęcia!
+
+Dodatkowo w `index.html` wyszukaj komentarze `UZUPEŁNIJ`, aby wpisać:
+- Numer projektu z umowy FRSE (Slajd 1)
+- Opis praktyk dla profilu Elektrycy (Slajd 7)
+- Opis praktyk dla profilu Budownictwo (Slajd 8)
+- Opis praktyk dla profilu Odnawialne źródła energii (Slajd 9)
+
+-----------------------------------------------------------------------
+SEKCJA 1: PRAKTYKI ZAWODOWE (Slajdy 1–10)
+-----------------------------------------------------------------------
+
+Slajd 1 — Tytułowy (Mobilność zawodowa w Grecji):
+  - zdjecia/01-grupa-erasmus.jpg      (Zdjęcie grupowe 40 uczniów i opiekunów)
+  - zdjecia/01-poseidon-palace.jpg    (Poseidon Palace przy Leptokarii)
+
+Slajd 2 — Cele projektu i przygotowanie przed wyjazdem:
+  - zdjecia/02-przygotowania-1.jpg    (Zajęcia językowe i kulturowe przed wyjazdem)
+  - zdjecia/02-test-jezykowy-2.jpg    (Test kompetencji z języka angielskiego / odprawa)
+
+Slajd 3 — Programiści, Informatycy i Robotycy (LEGO SPIKE Prime):
+  - zdjecia/03-robotyka-1.jpg         (Montaż bazy Driving Base i konfiguracja Bluetooth)
+  - zdjecia/03-robotyka-2.jpg         (Programowanie Scratch i testy na macie)
+
+Slajd 4 — Wizyta studyjna: JOIST Innovation Park w Larisie:
+  - zdjecia/04-joist-1.jpg            (Grupa uczniów w JOIST Innovation Park)
+  - zdjecia/04-joist-2.jpg            (Strefa nowoczesnych technologii w centrum innowacji)
+
+Slajd 5 — Logistycy (Systemy telematyczne FMS / PowerFleet):
+  - zdjecia/05-logistyka-1.jpg        (Obsługa oprogramowania PowerFleet)
+  - zdjecia/05-logistyka-2.jpg        (Analiza tras GPS i parametrów taboru)
+
+Slajd 6 — Fryzjerzy (Salon fryzjerski w Platamonas):
+  - zdjecia/06-fryzjerstwo-1.jpg      (Praktyki przy stanowisku w Platamonas)
+  - zdjecia/06-fryzjerstwo-2.jpg      (Strzyżenie, pasemka i stylizacja)
+
+Slajd 7 — Elektrycy (do uzupełnienia):
+  - zdjecia/07-elektrycy-1.jpg        (Praktyki zawodowe — profil Elektryk, ujęcie 1)
+  - zdjecia/07-elektrycy-2.jpg        (Praktyki zawodowe — profil Elektryk, ujęcie 2)
+
+Slajd 8 — Budownictwo (do uzupełnienia):
+  - zdjecia/08-budownictwo-1.jpg      (Praktyki zawodowe — Budownictwo, ujęcie 1)
+  - zdjecia/08-budownictwo-2.jpg      (Praktyki zawodowe — Budownictwo, ujęcie 2)
+
+Slajd 9 — Odnawialne źródła energii / OZE (do uzupełnienia):
+  - zdjecia/09-oze-1.jpg              (Praktyki zawodowe — OZE, ujęcie 1)
+  - zdjecia/09-oze-2.jpg              (Praktyki zawodowe — OZE, ujęcie 2)
+
+Slajd 10 — Rezultaty praktyk i dokument Europass Mobilność:
+  - zdjecia/10-certyfikaty-1.jpg      (Wręczenie certyfikatów Olympus Education)
+  - zdjecia/10-europass-2.jpg         (Uczniowie z dyplomami i dokumentami Europass)
+
+-----------------------------------------------------------------------
+SEKCJA 2: KULTURA I REGION (Slajdy 11–17)
+-----------------------------------------------------------------------
+
+Slajd 11 — Dzień Kulturowy: Święto Ochi w Katerini i Stary Pantaleimon:
+  - zdjecia/11-dzien-ochi-1.jpg       (Uroczyste obchody Dnia Ochi w Katerini)
+  - zdjecia/11-stary-pantaleimon-2.jpg (Górska wioska Stary Pantaleimon)
+
+Slajd 12 — Greckie smaki, naturalne kosmetyki i tradycyjne tańce:
+  - zdjecia/12-smaki-kosmetyki-1.jpg  (Greckie smaki i naturalne kosmetyki)
+  - zdjecia/12-greckie-tance-2.jpg    (Wieczór z tradycyjnymi greckimi tańcami)
+
+Slajd 13 — Saloniki:
+  - zdjecia/13-saloniki-1.jpg         (Zabytki i architektura Salonik)
+  - zdjecia/13-saloniki-2.jpg         (Nadmorski klimat i promenada w Salonikach)
+
+Slajd 14 — Litochoro i wąwóz u stóp Olimpu:
+  - zdjecia/14-litochoro-1.jpg        (Miasteczko Litochoro u podnóża Olimpu)
+  - zdjecia/14-wawoz-olimp-2.jpg      (Wędrówka górskim wąwozem u stóp Olimpu)
+
+Slajd 15 — Meteory:
+  - zdjecia/15-meteory-1.jpg          (Panorama skał i klasztorów Meteorów)
+  - zdjecia/15-meteory-2.jpg          (Uczniowie na punkcie widokowym w Meteorach)
+
+Slajd 16 — Rejs na wyspę Skiathos:
+  - zdjecia/16-skiathos-rejs-1.jpg    (Rejs statkiem po Morzu Egejskim)
+  - zdjecia/16-skiathos-wyspa-2.jpg   (Zatoki i krajobrazy wyspy Skiathos)
+
+Slajd 17 — Podsumowanie, upowszechnianie i podziękowania:
+  - zdjecia/17-podsumowanie-1.jpg     (Wspólne zdjęcie pożegnalne całej grupy)
+  - zdjecia/17-event-szkolny-2.jpg    (Szkolne spotkanie podsumowujące w Zgierzu)
