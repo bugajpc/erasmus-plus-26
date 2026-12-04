@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praktyki zawodowe | Erasmus+ Grecja 2026 — ZZSP Zgierz</title>
+  <title>Krótkoterminowa Mobilność Edukacyjna Erasmus+ | ZZSP Zgierz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Nieblokujące ładowanie czcionek: strona działa natychmiast również offline na projektorze szkolnym -->
@@ -931,13 +931,30 @@
       border-style: solid;
       border-color: var(--border);
       background: #0f172a;
+      isolation: isolate;
+    }
+
+    .photo-slot.has-photo::before {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      z-index: 0;
+      background-image: var(--slot-bg-img);
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px) brightness(0.62) saturate(1.15);
+      transform: scale(1.12);
+      pointer-events: none;
     }
 
     .photo-slot > img {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.42));
     }
 
     .photo-placeholder {
@@ -1013,10 +1030,7 @@
 
     .photo-slot:has(> img) > figcaption,
     .photo-slot.has-photo > figcaption {
-      background: linear-gradient(transparent, rgba(15, 23, 42, 0.84));
-      color: #ffffff;
-      border-top: 0;
-      padding: 18px 14px 9px;
+      display: none;
     }
 
     .photo-open-btn {
@@ -1208,9 +1222,10 @@
       padding: 0;
       margin: auto;
       background: transparent;
-      width: min(94vw, 1320px);
-      max-width: min(94vw, 1320px);
-      max-height: 92dvh;
+      width: 98vw;
+      max-width: 98vw;
+      height: 98dvh;
+      max-height: 98dvh;
       color: #f8fafc;
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
@@ -1281,15 +1296,18 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      max-height: 92dvh;
+      width: 100%;
+      height: 100%;
+      max-height: 98dvh;
     }
 
     .lightbox-header {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 18px;
+      padding: 8px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(15, 23, 42, 0.98);
     }
@@ -1344,11 +1362,12 @@
 
     .lightbox-stage {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 280px;
-      padding: 14px 16px;
+      flex: 1 1 0;
+      min-height: 0;
+      padding: 10px 14px;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr);
       align-items: center;
       gap: 12px;
       background: #090f1d;
@@ -1381,22 +1400,27 @@
 
     .lightbox-figure {
       margin: 0;
+      align-self: stretch;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 0;
+      gap: 6px;
     }
 
     #lightbox-img {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
       max-width: 100%;
-      max-height: 64dvh;
-      width: auto;
-      height: auto;
+      max-height: 100%;
       object-fit: contain;
-      border-radius: 10px;
-      background: #020617;
+      border-radius: 8px;
+      background: transparent;
     }
 
     #lightbox-img[hidden] {
@@ -1451,6 +1475,7 @@
     }
 
     .lightbox-caption {
+      flex-shrink: 0;
       font-size: 0.95rem;
       font-weight: 500;
       color: #e2e8f0;
@@ -1458,12 +1483,13 @@
     }
 
     .lightbox-thumbs {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 10px 16px 14px;
+      padding: 7px 14px 9px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(15, 23, 42, 0.98);
     }
@@ -1477,8 +1503,8 @@
       font-size: 0.78rem;
       font-weight: 700;
       min-width: 40px;
-      min-height: 36px;
-      padding: 4px 10px;
+      min-height: 32px;
+      padding: 3px 8px;
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
@@ -1489,8 +1515,8 @@
     }
 
     .lightbox-thumb img {
-      width: 44px;
-      height: 30px;
+      width: 40px;
+      height: 26px;
       object-fit: cover;
       border-radius: 4px;
       display: block;
@@ -1760,7 +1786,7 @@
       </svg>
       <div class="brand-text">
         <span class="brand-eu">Dofinansowane przez Unię Europejską</span>
-        <span class="brand-title">Erasmus+ Grecja 2026 • ZZSP Zgierz</span>
+        <span class="brand-title">Krótkoterminowa Mobilność Edukacyjna Erasmus+</span>
       </div>
     </div>
 
@@ -1797,7 +1823,7 @@
     <div class="page-section" id="section-praktyki" data-section="praktyki">
 
       <!-- SLAJD 1: TYTUŁOWY -->
-      <article class="slide" id="slide-1" data-slide="1" data-section="praktyki" data-title="Mobilność zawodowa w Grecji — Podsumowanie projektu">
+      <article class="slide" id="slide-1" data-slide="1" data-section="praktyki" data-title="Krótkoterminowa Mobilność Edukacyjna Erasmus+ — Podsumowanie projektu">
         <div class="slide-card slide-card--split">
           <div class="slide-copy">
             <div class="slide-head">
@@ -1814,7 +1840,7 @@
               </div>
 
               <h1 class="slide-title slide-title--hero" id="heading-praktyki" tabindex="-1">
-                Mobilność zawodowa w Grecji — Podsumowanie projektu
+                Krótkoterminowa Mobilność Edukacyjna Erasmus+ — Podsumowanie projektu
               </h1>
               <p class="school-name">Zgierski Zespół Szkół Ponadpodstawowych im. Jana Pawła II w Zgierzu</p>
             </div>
@@ -1847,27 +1873,30 @@
 
           <div class="photo-grid photo-grid--stacked">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/01-grupa-erasmus.jpg" alt="Zdjęcie grupowe 40 uczniów ZZSP Zgierz biorących udział w mobilności Erasmus+ w Grecji"> -->
+              <img src="zdjecia/01-grupa-erasmus.jpg" alt="Zdjęcie grupowe uczestników mobilności na tarasie widokowym nad wybrzeżem Morza Egejskiego">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 3</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Zdjęcie grupowe całej ekipy (40 uczniów i opiekunowie)</span>
                 <code class="photo-file">zdjecia/01-grupa-erasmus.jpg</code>
               </div>
-              <figcaption>Uczestnicy mobilności Erasmus+ z ZZSP im. Jana Pawła II w Zgierzu</figcaption>
+              <figcaption>Cała grupa uczestników mobilności Erasmus+ w Grecji</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/01-poseidon-palace.jpg" alt="Ośrodek Poseidon Palace przy Leptokarii na Riwierze Olimpijskiej"> -->
+              <img src="zdjecia/01-poseidon-palace.jpg" alt="Uczestnicy z flagami Grecji w holu hotelu Poseidon Palace">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 3</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Poseidon Palace przy Leptokarii / Riwiera Olimpijska</span>
                 <code class="photo-file">zdjecia/01-poseidon-palace.jpg</code>
               </div>
-              <figcaption>Poseidon Palace przy Leptokarii — nasza baza podczas pobytu</figcaption>
+              <figcaption>Poseidon Palace w Leptokarii — uczestnicy z flagami Grecji</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/01-poseidon-palace-3.jpg" alt="Pięciu uczestników przy recepcji hotelu Poseidon Palace" loading="lazy">
+              <figcaption>Recepcja hotelu — pierwsze dni mobilności</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -1922,27 +1951,46 @@
 
           <div class="photo-grid photo-grid--stacked">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/02-przygotowania-1.jpg" alt="Zajęcia językowe i kulturowe uczniów przed wyjazdem do Grecji"> -->
-              <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
-                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-                <span class="photo-hint">Zajęcia językowe i kulturowe przed wyjazdem</span>
-                <code class="photo-file">zdjecia/02-przygotowania-1.jpg</code>
-              </div>
-              <figcaption>Przygotowanie kulturowo-językowe przed mobilnością</figcaption>
+              <img src="zdjecia/02-przygotowania-1.jpg" alt="Uczniowie przy arkuszu z hasłami WIZYTA W GRECJI, ODPOWIEDZIALNI ZA PYTANIA, KULTURA I TRADYCJE" loading="lazy">
+              <figcaption>Warsztaty przygotowawcze — praca w grupach nad zadaniami projektowymi</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/02-przygotowania-2.jpg" alt="Uczniowie w bibliotece szkolnej podczas zajęć przygotowawczych przed wyjazdem" loading="lazy">
+              <figcaption>Zajęcia przygotowawcze w bibliotece szkolnej</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/02-przygotowania-3.jpg" alt="Uczniowie z tabliczkami ATENY i SPARTA podczas gry edukacyjnej o Grecji" loading="lazy">
+              <figcaption>Gra edukacyjna o Grecji — Ateny i Sparta</figcaption>
             </figure>
 
             <figure class="photo-slot">
               <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
               <!-- <img src="zdjecia/02-test-jezykowy-2.jpg" alt="Test kompetencji z języka angielskiego przed wyjazdem"> -->
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 4 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Test kompetencji z języka angielskiego / spotkanie</span>
                 <code class="photo-file">zdjecia/02-test-jezykowy-2.jpg</code>
               </div>
               <figcaption>Test kompetencji językowych oraz odprawa przed wyjazdem</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/02-przygotowania-5.jpg" alt="Uczniowie przy stołach z kartami pracy i laptopami w bibliotece szkolnej">
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 5 / 6</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Zajęcia językowe i kulturowe przed wyjazdem</span>
+                <code class="photo-file">zdjecia/02-przygotowania-5.jpg</code>
+              </div>
+              <figcaption>Praca z kartami pracy i laptopami — przygotowanie merytoryczne</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/02-przygotowania-6.jpg" alt="Uczniowie wokół arkusza z odręcznie zapisanym planem wyjazdu" loading="lazy">
+              <figcaption>Planowanie harmonogramu mobilności — praca w grupach</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -1988,27 +2036,45 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/03-robotyka-1.jpg" alt="Montaż bazy jezdnej Driving Base LEGO SPIKE Prime i konfiguracja Bluetooth"> -->
+              <img src="zdjecia/03-robotyka-1.jpg" alt="Pięciu uczniów wokół dwóch robotów LEGO SPIKE Prime na macie z miastem">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Montaż bazy jezdnej Driving Base i praca z Hubem</span>
                 <code class="photo-file">zdjecia/03-robotyka-1.jpg</code>
               </div>
-              <figcaption>Budowa bazy jezdnej Driving Base oraz konfiguracja Huba</figcaption>
+              <figcaption>Testy robotów na macie treningowej z trasą przejazdu</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/03-robotyka-2.jpg" alt="Programowanie robota w Scratch i testy przejazdu z czujnikami na macie"> -->
+              <img src="zdjecia/03-robotyka-2.jpg" alt="Dwóch uczniów programuje robota w środowisku z kodem blokowym">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Programowanie w Scratch i testy z czujnikami na macie</span>
                 <code class="photo-file">zdjecia/03-robotyka-2.jpg</code>
               </div>
-              <figcaption>Testowanie procedur nawigacyjnych i czujników na macie</figcaption>
+              <figcaption>Programowanie procedur nawigacyjnych w środowisku blokowym</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/03-robotyka-3.jpg" alt="Uczniowie składają roboty LEGO SPIKE Prime przy stołach z instrukcjami" loading="lazy">
+              <figcaption>Budowa robotów według instrukcji LEGO</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/03-robotyka-4.jpg" alt="Zbudowany robot SPIKE Prime obok laptopa z instrukcją budowy" loading="lazy">
+              <figcaption>Gotowa konstrukcja robota i konfiguracja Huba</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/03-robotyka-5.jpg" alt="Dwóch uczniów obserwuje robota na macie, w tle kod blokowy na ekranie" loading="lazy">
+              <figcaption>Uruchomienie algorytmu przejazdu na macie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/03-robotyka-6.jpg" alt="Nauczyciel pomaga uczniowi przy laptopie w pracowni robotyki" loading="lazy">
+              <figcaption>Praca zespołowa i konsultacje przy programowaniu</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2052,27 +2118,45 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/04-joist-1.jpg" alt="Grupa uczniów podczas wizyty w JOIST Innovation Park w Larisie"> -->
+              <img src="zdjecia/04-joist-1.jpg" alt="Trzej uczniowie dotykają interaktywnej makiety rzeźby terenu w ciemnej sali z czerwonym neonem">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Uczestnicy wizyty w JOIST Innovation Park</span>
                 <code class="photo-file">zdjecia/04-joist-1.jpg</code>
               </div>
-              <figcaption>Uczniowie pięciu profili w centrum innowacji JOIST w Larisie</figcaption>
+              <figcaption>Interaktywna makieta rzeźby terenu na ekspozycji JOIST</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/04-joist-2.jpg" alt="Prezentacja nowoczesnych technologii w JOIST Innovation Park"> -->
+              <img src="zdjecia/04-joist-2.jpg" alt="Zdjęcie grupowe uczestników na schodach amfiteatru auli">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Strefa nowoczesnych technologii i rozwiązań praktycznych</span>
                 <code class="photo-file">zdjecia/04-joist-2.jpg</code>
               </div>
-              <figcaption>Poznawanie innowacyjnych rozwiązań technologicznych na miejscu</figcaption>
+              <figcaption>Wizyta studyjna — zdjęcie grupowe w auli</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/04-joist-3.jpg" alt="Stanowisko warsztatowe z Arduino, płytką stykową i laptopem" loading="lazy">
+              <figcaption>Warsztaty elektroniki — Arduino i układy prototypowe</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/04-joist-4.jpg" alt="Nauczyciel pomaga uczniowi w czerwonej bluzie przy układzie z Arduino" loading="lazy">
+              <figcaption>Prowadzenie warsztatu przez instruktora</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/04-joist-7.jpg" alt="Uczniowie montują układ elektroniczny na płytce stykowej" loading="lazy">
+              <figcaption>Prototypowanie układów elektronicznych z Arduino</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/04-joist-8.jpg" alt="Uczniowie programują mikrokontroler w środowisku Arduino IDE" loading="lazy">
+              <figcaption>Programowanie mikrokontrolerów podczas warsztatów</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2180,27 +2264,50 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/06-fryzjerstwo-1.jpg" alt="Praktyki fryzjerskie w salonie w Platamonas"> -->
+              <img src="zdjecia/06-fryzjerstwo-1.jpg" alt="Stanowisko mycia głowy — klientka z folią na refleksach, stylistka i cztery uczennice">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 7</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Praca przy stanowisku w salonie w Platamonas</span>
                 <code class="photo-file">zdjecia/06-fryzjerstwo-1.jpg</code>
               </div>
-              <figcaption>Praktyki zawodowe w salonie fryzjerskim w Platamonas</figcaption>
+              <figcaption>Praca przy stanowisku mycia i refleksach</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/06-fryzjerstwo-2.jpg" alt="Wykonywanie pasemek, strzyżenia i stylizacji podczas praktyk"> -->
+              <img src="zdjecia/06-fryzjerstwo-2.jpg" alt="Trzy uczennice i stylistka w salonie z ozdobnymi złotymi lustrami">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 7</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Strzyżenie, pasemka oraz stylizacja włosów</span>
                 <code class="photo-file">zdjecia/06-fryzjerstwo-2.jpg</code>
               </div>
-              <figcaption>Strzyżenie, pasemka i codzienna obsługa klientów salonu</figcaption>
+              <figcaption>Zespół salonu — uczennice z grecką stylistką</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/06-fryzjerstwo-3.jpg" alt="Uczennica strzyże klientkę w salonie Joker Barber" loading="lazy">
+              <figcaption>Strzyżenie pod okiem instruktorki w salonie Joker Barber</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/06-fryzjerstwo-4.jpg" alt="Uczennica prostuje włosy klientki prostownicą" loading="lazy">
+              <figcaption>Prostowanie i modelowanie włosów prostownicą</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/06-fryzjerstwo-5.jpg" alt="Uczennica suszy włosy klientki suszarką" loading="lazy">
+              <figcaption>Suszenie i układanie fryzury</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/06-fryzjerstwo-6.jpg" alt="Stylistka myje włosy przy umywalce, trzy uczennice obserwują" loading="lazy">
+              <figcaption>Pielęgnacja i mycie włosów pod nadzorem instruktorki</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/06-fryzjerstwo-7.jpg" alt="Uczeń strzyże klienta maszynką w salonie Joker Barber" loading="lazy">
+              <figcaption>Strzyżenie maszynką pod okiem instruktora</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2421,27 +2528,45 @@
 
           <div class="photo-grid photo-grid--stacked">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/10-certyfikaty-1.jpg" alt="Uroczyste wręczenie certyfikatów ukończenia praktyk Olympus Education"> -->
+              <img src="zdjecia/10-certyfikaty-1.jpg" alt="Duża grupa uczniów z certyfikatami przed logo Poseidon Palace">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Wręczenie certyfikatów praktyk Olympus Education</span>
                 <code class="photo-file">zdjecia/10-certyfikaty-1.jpg</code>
               </div>
-              <figcaption>Gala wręczenia certyfikatów ukończenia stażu zagranicznego</figcaption>
+              <figcaption>Wręczenie certyfikatów w hotelu Poseidon Palace</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/10-europass-2.jpg" alt="Uczniowie z dyplomami i dokumentami Europass Mobilność"> -->
+              <img src="zdjecia/10-europass-2.jpg" alt="Uczeń wręcza dokument certyfikatu uśmiechniętej uczestniczce">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Uczestnicy z certyfikatami i dokumentami Europass</span>
                 <code class="photo-file">zdjecia/10-europass-2.jpg</code>
               </div>
-              <figcaption>Potwierdzenie nowych kompetencji w ramach systemu Europass</figcaption>
+              <figcaption>Wręczanie dokumentów potwierdzających kompetencje</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/10-certyfikaty-3.jpg" alt="Uczeń mówi do mikrofonu w sali konferencyjnej przy okrągłych stołach" loading="lazy">
+              <figcaption>Wystąpienie uczestnika podczas oficjalnej części gali</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/10-certyfikaty-4.jpg" alt="Uczniowie przy okrągłych stołach w sali bankietowej" loading="lazy">
+              <figcaption>Uczestnicy podczas uroczystości podsumowania praktyk</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/10-certyfikaty-5.jpg" alt="Siedem osób z certyfikatami przed recepcją Poseidon Palace" loading="lazy">
+              <figcaption>Certyfikaty odebrane — wspólne zdjęcie z opiekunką</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/10-certyfikaty-6.jpg" alt="Pięć osób kadry na tle dekoracji z pnączami" loading="lazy">
+              <figcaption>Kadra opiekunów i partnerzy projektu</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2485,27 +2610,50 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/11-dzien-ochi-1.jpg" alt="Uroczyste obchody Dnia Ochi w Katerini"> -->
+              <img src="zdjecia/11-dzien-ochi-1.jpg" alt="Oficjele i oficerowie salutują w deszczu podczas Święta Ochi">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 7</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Uroczyste obchody Święta Ochi w Katerini</span>
                 <code class="photo-file">zdjecia/11-dzien-ochi-1.jpg</code>
               </div>
-              <figcaption>Obchody greckiego święta narodowego — Dzień Ochi w Katerini</figcaption>
+              <figcaption>Obchody Święta Ochi w Katerini — uroczysty apel</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/11-stary-pantaleimon-2.jpg" alt="Kamienne domy i brukowane uliczki Starego Pantaleimonu na zboczach Olimpu"> -->
+              <img src="zdjecia/11-dzien-ochi-2.jpg" alt="Poczet oficerów i przedstawicieli władz podczas uroczystości w Katerini" loading="lazy">
+              <figcaption>Ceremonia Święta Ochi — poczet oficerski i władze</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/11-dzien-ochi-3.jpg" alt="Uczniowie na schodach soboru Zwiastowania w Katerini z greckimi flagami" loading="lazy">
+              <figcaption>Uczniowie z flagami greckimi przy soborze w Katerini</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/11-dzien-ochi-6.jpg" alt="Zdjęcie grupowe uczestników z parasolami na placu w Katerini" loading="lazy">
+              <figcaption>Nasza grupa na placu w Katerini w dniu święta</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/11-stary-pantaleimon-4.jpg" alt="Trzej uczniowie na ławce w starej kamiennej wiosce z widokiem na morze" loading="lazy">
+              <figcaption>Uczniowie na ławce w Starym Pantaleimonie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/11-stary-pantaleimon-2.jpg" alt="Dwie klasyczne rzeźby na postumentach z napisem ΠΑΝΘΕΟΝ nad wioską">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 6 / 7</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Stary Pantaleimon — zabytkowa wioska na zboczach Olimpu</span>
                 <code class="photo-file">zdjecia/11-stary-pantaleimon-2.jpg</code>
               </div>
-              <figcaption>Ponad 400-letnia architektura i plac w Starym Pantaleimonie</figcaption>
+              <figcaption>Rzeźby przy punkcie widokowym Starego Pantaleimona</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/11-stary-pantaleimon-5.jpg" alt="Trzej uczniowie na kamiennym murku w brukowanej uliczce" loading="lazy">
+              <figcaption>Kamienne uliczki Starego Pantaleimona</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2543,27 +2691,61 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/12-smaki-kosmetyki-1.jpg" alt="Prezentacja greckich smaków i naturalnych kosmetyków"> -->
-              <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
-                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-                <span class="photo-hint">Tradycyjne greckie produkty, smaki i naturalne kosmetyki</span>
-                <code class="photo-file">zdjecia/12-smaki-kosmetyki-1.jpg</code>
-              </div>
-              <figcaption>Poznawanie lokalnych produktów, smaków i naturalnych kosmetyków</figcaption>
+              <img src="zdjecia/12-smaki-kosmetyki-7.jpg" alt="Witryna sklepu MARKET GROCERY z warzywami i suszonymi paprykami" loading="lazy">
+              <figcaption>Lokalny sklep — warzywa, zioła i suszone papryki</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/12-greckie-tance-2.jpg" alt="Uczniowie podczas wspólnych greckich tańców"> -->
+              <img src="zdjecia/12-greckie-tance-2.jpg" alt="Wnętrze sklepu MARKET GROCERY z warzywami">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 8</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Wspólne greckie tańce przy tradycyjnej muzyce</span>
                 <code class="photo-file">zdjecia/12-greckie-tance-2.jpg</code>
               </div>
-              <figcaption>Grecka muzyka, tradycyjne tańce i wspólna zabawa</figcaption>
+              <figcaption>Greckie warzywa i zioła na straganie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/12-smaki-kosmetyki-3.jpg" alt="Uczniowie w tradycyjnym sklepie wiejskim z lokalnymi produktami" loading="lazy">
+              <figcaption>Tradycyjne produkty regionalne w wiejskim sklepie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/12-smaki-kosmetyki-5.jpg" alt="Nauczycielka prezentuje naturalny kosmetyk pod parasolem" loading="lazy">
+              <figcaption>Naturalne kosmetyki — prezentacja produktu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/12-smaki-kosmetyki-1.jpg" alt="Uczniowie w rzędzie z rękami na ramionach podczas tańca">
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 5 / 8</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Tradycyjne greckie produkty, smaki i naturalne kosmetyki</span>
+                <code class="photo-file">zdjecia/12-smaki-kosmetyki-1.jpg</code>
+              </div>
+              <figcaption>Wspólne greckie tańce w sali hotelowej</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/12-greckie-tance-3.jpg" alt="Uczniowie tańczą w kole w sali hotelowej">
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 6 / 8</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Spacer nadmorską promenadą i zdjęcia grupowe</span>
+                <code class="photo-file">zdjecia/12-greckie-tance-3.jpg</code>
+              </div>
+              <figcaption>Nauka kroków tradycyjnych greckich tańców</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/12-greckie-tance-4.jpg" alt="Uczniowie idą wzdłuż mokrego nabrzeża w Salonikach" loading="lazy">
+              <figcaption>Spacer nadmorską promenadą Salonik</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/12-greckie-tance-6.jpg" alt="Zdjęcie grupowe wieczoru tańców greckich z instruktorką" loading="lazy">
+              <figcaption>Integracja po wieczorze greckich tańców</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2605,27 +2787,64 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/13-saloniki-1.jpg" alt="Zabytki i architektura Salonik podczas wycieczki grupy Erasmus+"> -->
+              <img src="zdjecia/13-saloniki-1.jpg" alt="Uczniowie przechodzą obok ruin rzymskiej Agory">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 11</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Architektura i historyczne miejsca w Salonikach</span>
                 <code class="photo-file">zdjecia/13-saloniki-1.jpg</code>
               </div>
-              <figcaption>Historyczna zabudowa i zabytki Salonik</figcaption>
+              <figcaption>Antyczna Agora w Salonikach</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/13-saloniki-2.jpg" alt="Uczniowie na nadmorskim bulwarze w Salonikach"> -->
-              <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
-                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-                <span class="photo-hint">Spacer nadmorską promenadą i zdjęcia grupowe</span>
-                <code class="photo-file">zdjecia/13-saloniki-2.jpg</code>
-              </div>
-              <figcaption>Śródziemnomorski klimat nadmorskiej części Salonik</figcaption>
+              <img src="zdjecia/13-saloniki-3.jpg" alt="Pięć uczennic przed Białą Wieżą" loading="lazy">
+              <figcaption>Biała Wieża — symbol Salonik</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-4.jpg" alt="Uczniowie od tyłu pod instalacją Parasolki" loading="lazy">
+              <figcaption>Instalacja „Parasolki” nad Zatoką Termajską</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-6.jpg" alt="Uczennica z kolorową parasolką pod rzeźbą Parasolki" loading="lazy">
+              <figcaption>Kolor pod instalacją Parasolki</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-5.jpg" alt="Zdjęcie grupowe przy pomniku konnym Aleksandra Wielkiego" loading="lazy">
+              <figcaption>Pomnik Aleksandra Wielkiego nad nabrzeżem</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-7.jpg" alt="Uczniowie przy pionowej replice rakiety w muzeum nauki Noesis" loading="lazy">
+              <figcaption>Wizyta w centrum nauki Noesis — ekspozycja kosmiczna</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-11.jpg" alt="Uczniowie obok dużej repliki rakiety w neonowo oświetlonym muzeum" loading="lazy">
+              <figcaption>Rakieta w ekspozycji Noesis</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-8.jpg" alt="Uczniowie przy instalacji „Porozmawiaj z astronautą”" loading="lazy">
+              <figcaption>Interaktywne stanowiska w centrum nauki Noesis</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-12.jpg" alt="Uczennica przy zabytkowym stanowisku kontroli misji" loading="lazy">
+              <figcaption>Ekspozycja o podboju kosmosu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-9.jpg" alt="Stragan rybny z rybami i krewetkami na lodzie w hali targowej" loading="lazy">
+              <figcaption>Hala targowa — ryby i owoce morza</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/13-saloniki-10.jpg" alt="Wnętrze zabytkowej hali targowej Modiano" loading="lazy">
+              <figcaption>Hala Modiano w centrum Salonik</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2663,27 +2882,50 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/14-litochoro-1.jpg" alt="Miasteczko Litochoro położone u stóp masywu Olimpu"> -->
+              <img src="zdjecia/14-litochoro-1.jpg" alt="Zdjęcie grupowe przy tablicy Centrum Informacji Parku Narodowego Olimpu">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 7</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Litochoro i panorama masywu Olimpu</span>
                 <code class="photo-file">zdjecia/14-litochoro-1.jpg</code>
               </div>
-              <figcaption>Litochoro położone u podnóża mitycznego Olimpu</figcaption>
+              <figcaption>Centrum Informacji Parku Narodowego Olimpu w Litochoro</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/14-wawoz-olimp-2.jpg" alt="Górski wąwóz u stóp Olimpu podczas wycieczki przyrodniczej"> -->
+              <img src="zdjecia/14-wawoz-olimp-2.jpg" alt="Uczniowie przy interaktywnych ekranach w centrum informacji">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 2 / 7</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Wąwóz w górach Olimpu i górskie krajobrazy</span>
                 <code class="photo-file">zdjecia/14-wawoz-olimp-2.jpg</code>
               </div>
-              <figcaption>Niezwykłe piękno greckiej przyrody w górskim wąwozie</figcaption>
+              <figcaption>Ekspozycja edukacyjna o Olimpie</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/14-litochoro-7.jpg" alt="Uczniowie wokół dużej makiety 3D rzeźby terenu" loading="lazy">
+              <figcaption>Makieta rzeźby terenu na ekspozycji</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/14-wawoz-olimp-3.jpg" alt="Dwie uczennice na punkcie widokowym nad wąwozem" loading="lazy">
+              <figcaption>Punkt widokowy nad wąwozem Enipeas</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/14-wawoz-olimp-4.jpg" alt="Uczniowie na leśnym szlaku wąwozu Enipeas" loading="lazy">
+              <figcaption>Wędrówka szlakiem wąwozu Enipeas</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/14-litochoro-6.jpg" alt="Uczniowie na leśnej ścieżce w Parku Narodowym Olimpu" loading="lazy">
+              <figcaption>Leśna trasa w Parku Narodowym Olimpu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/14-litochoro-5.jpg" alt="Dwie osoby na punkcie widokowym z panoramą Litochoro i Olimpu" loading="lazy">
+              <figcaption>Panorama Litochoro i podnóża Olimpu</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2721,27 +2963,55 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/15-meteory-1.jpg" alt="Widok na formacje skalne i klasztory w Meteorach"> -->
+              <img src="zdjecia/15-meteory-1.jpg" alt="Zdjęcie grupowe na tle skały z klasztorem Świętej Trójcy">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 8</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Panorama skał i klasztorów w Meteorach</span>
                 <code class="photo-file">zdjecia/15-meteory-1.jpg</code>
               </div>
-              <figcaption>Monumentalne skały i klasztory Meteorów</figcaption>
+              <figcaption>Klasztor Świętej Trójcy i skały Meteorów</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/15-meteory-2.jpg" alt="Uczestnicy mobilności na punkcie widokowym w Meteorach"> -->
+              <img src="zdjecia/15-meteory-10.jpg" alt="Duże zdjęcie grupowe na tle skał Meteorów" loading="lazy">
+              <figcaption>Cała grupa na tle krajobrazu Meteorów</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/15-meteory-2.jpg" alt="Panorama Kalambaki i Kastraki oraz otaczających gór">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 3 / 8</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Grupa uczniów na punkcie widokowym w Meteorach</span>
                 <code class="photo-file">zdjecia/15-meteory-2.jpg</code>
               </div>
-              <figcaption>Wspólne ujęcie na tle zapierającej dech panoramy</figcaption>
+              <figcaption>Panorama Kalambaki i Kastraki</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/15-meteory-8.jpg" alt="Klasztor Wielki Meteor na skalnej turni nad równiną Tesalii" loading="lazy">
+              <figcaption>Wielki Meteor — największy klasztor kompleksu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/15-meteory-4.jpg" alt="Dwóch uczniów na dziedzińcu klasztoru z cerkwią w tle" loading="lazy">
+              <figcaption>Dziedziniec klasztorny w Meteorach</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/15-meteory-5.jpg" alt="Pracownia ikon w Kalambace — kobieta z deską pod ikonę" loading="lazy">
+              <figcaption>Tradycyjna pracownia ikon w Kalambace</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/15-meteory-7.jpg" alt="Uczeń z kotem przy klasztornych murach" loading="lazy">
+              <figcaption>Przerwa przy klasztornych murach</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/15-meteory-9.jpg" alt="Grupa uczniów na skalnym punkcie widokowym" loading="lazy">
+              <figcaption>Punkt widokowy wśród skał Meteorów</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2779,27 +3049,59 @@
 
           <div class="photo-grid">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/16-skiathos-rejs-1.jpg" alt="Rejs statkiem na wyspę Skiathos po Morzu Egejskim"> -->
-              <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
-                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-                <span class="photo-hint">Rejs po turkusowych wodach Morza Egejskiego</span>
-                <code class="photo-file">zdjecia/16-skiathos-rejs-1.jpg</code>
-              </div>
-              <figcaption>Rejs na Skiathos — wspólne chwile na pokładzie</figcaption>
+              <img src="zdjecia/16-skiathos-rejs-7.jpg" alt="Uczniowie na pokładzie promu z uniesionymi rękami" loading="lazy">
+              <figcaption>Rejs na Skiathos — wspólna zabawa na pokładzie</figcaption>
             </figure>
 
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/16-skiathos-wyspa-2.jpg" alt="Malownicza zatoka i zielone wzgórza wyspy Skiathos"> -->
+              <img src="zdjecia/16-skiathos-rejs-10.jpg" alt="Sześciu uczniów na pokładzie łodzi podczas rejsu" loading="lazy">
+              <figcaption>Chwila na pokładzie w drodze na Skiathos</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-rejs-9.jpg" alt="Uczestnicy przy stoliku w salonie promu" loading="lazy">
+              <figcaption>Pokład pasażerski promu</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-rejs-8.jpg" alt="Uczniowie grają w karty przy stoliku w salonie promu" loading="lazy">
+              <figcaption>Integracja podczas rejsu — gra w karty</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-rejs-6.jpg" alt="Uczniowie słuchają przewodnika w porcie na Skiathos" loading="lazy">
+              <figcaption>Spotkanie z przewodnikiem w porcie Skiathos</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-wyspa-2.jpg" alt="Panorama miasteczka Skiathos i zatoki">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 6 / 10</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Malownicze zatoki, sosnowe lasy i wyspa Skiathos</span>
                 <code class="photo-file">zdjecia/16-skiathos-wyspa-2.jpg</code>
               </div>
-              <figcaption>Turkusowe zatoki i pocztówkowe widoki wyspy Skiathos</figcaption>
+              <figcaption>Miasteczko Skiathos z lotu ptaka</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-wyspa-4.jpg" alt="Miasteczko Skiathos widziane przez kamienny mur i sosny" loading="lazy">
+              <figcaption>Zatoka i miasteczko Skiathos</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-wyspa-3.jpg" alt="Trzej uczniowie i dwie opiekunki na tle miasteczka Skiathos" loading="lazy">
+              <figcaption>Uczestnicy na tle Skiathos</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-wyspa-5.jpg" alt="Grupa uczniów na punkcie widokowym nad Skiathos" loading="lazy">
+              <figcaption>Wspólne zdjęcie nad miasteczkiem Skiathos</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/16-skiathos-wyspa-6.jpg" alt="Pięć osób na tarasie widokowym z panoramą Skiathos" loading="lazy">
+              <figcaption>Panorama Skiathos z tarasu widokowego</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -2850,27 +3152,45 @@
 
           <div class="photo-grid photo-grid--stacked">
             <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/17-podsumowanie-1.jpg" alt="Pożegnalne zdjęcie grupowe uczestników mobilności w Grecji"> -->
+              <img src="zdjecia/17-event-szkolny-2.jpg" alt="Zdjęcie grupowe uczniów i nauczycieli w szkolnej sali">
               <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 1 / 2</span>
-                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-                <span class="photo-hint">Wspólne wspomnienie całej grupy z wyjazdu</span>
-                <code class="photo-file">zdjecia/17-podsumowanie-1.jpg</code>
-              </div>
-              <figcaption>Grecja 2026 — wspomnienia, które zostają na lata</figcaption>
-            </figure>
-
-            <figure class="photo-slot">
-              <!-- WKLEJ ZDJĘCIE: odkomentuj linię poniżej -->
-              <!-- <img src="zdjecia/17-event-szkolny-2.jpg" alt="Szkolny event podsumowujący mobilność w ZZSP im. Jana Pawła II w Zgierzu"> -->
-              <div class="photo-placeholder">
-                <span class="photo-slot-badge">Zdjęcie 2 / 2</span>
+                <span class="photo-slot-badge">Zdjęcie 1 / 6</span>
                 <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
                 <span class="photo-hint">Wydarzenie szkolne / wystawa podsumowująca w Zgierzu</span>
                 <code class="photo-file">zdjecia/17-event-szkolny-2.jpg</code>
               </div>
-              <figcaption>Upowszechnianie rezultatów w ZZSP w Zgierzu</figcaption>
+              <figcaption>Szkolne spotkanie podsumowujące projekt</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/17-event-szkolny-5.jpg" alt="Siedmiu uczniów z plecakami i kartonami w klasie" loading="lazy">
+              <figcaption>Rozdanie plecaków uczestnikom</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/17-podsumowanie-1.jpg" alt="Nauczycielka wręcza karton z plecakiem uczniowi">
+              <div class="photo-placeholder">
+                <span class="photo-slot-badge">Zdjęcie 3 / 6</span>
+                <svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+                <span class="photo-hint">Wspólne wspomnienie całej grupy z wyjazdu</span>
+                <code class="photo-file">zdjecia/17-podsumowanie-1.jpg</code>
+              </div>
+              <figcaption>Wręczanie wyposażenia projektowego</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/17-podsumowanie-6.jpg" alt="Dziewięciu uczniów z plecakami Wenger" loading="lazy">
+              <figcaption>Uczestnicy z plecakami projektowymi</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/17-event-szkolny-3.jpg" alt="Kolekcja kamieni pomalowanych przez uczestników mobilności" loading="lazy">
+              <figcaption>Pamiątkowe kamienie z logo ZZSP Erasmus+</figcaption>
+            </figure>
+
+            <figure class="photo-slot">
+              <img src="zdjecia/17-event-szkolny-4.jpg" alt="Dłoń trzyma kamień z naklejką ZZSP Zgierz Erasmus+ 25.10–07.11.2026" loading="lazy">
+              <figcaption>Ślad ZZSP w kolekcji kamieni Erasmus+</figcaption>
             </figure>
           
             <!-- DODAJ WIĘCEJ ZDJĘĆ (GALERIA): skopiuj blok <figure class="photo-slot">...</figure> powyżej i wklej tutaj:
@@ -3174,8 +3494,13 @@
           const slots = Array.from(grid.querySelectorAll(':scope > .photo-slot'));
 
           slots.forEach((slot, idx) => {
-            if (slot.querySelector(':scope > img')) {
+            const img = slot.querySelector(':scope > img');
+            if (img) {
               slot.classList.add('has-photo');
+              const src = img.getAttribute('src');
+              if (src) {
+                slot.style.setProperty('--slot-bg-img', `url("${src.replace(/"/g, '\\"')}")`);
+              }
             }
             if (!slot.querySelector(':scope > .photo-open-btn')) {
               const btn = document.createElement('button');
@@ -3296,10 +3621,10 @@
 
       function updateDocumentTitle(sectionName, slideTitle) {
         if (isPresenting && slideTitle) {
-          document.title = `${slideTitle} | Prezentacja Erasmus+ Grecja 2026`;
+          document.title = `${slideTitle} | Krótkoterminowa Mobilność Edukacyjna Erasmus+`;
         } else {
           const label = sectionName === 'kultura' ? 'Kultura i region' : 'Praktyki zawodowe';
-          document.title = `${label} | Erasmus+ Grecja 2026 — ZZSP Zgierz`;
+          document.title = `${label} | Krótkoterminowa Mobilność Edukacyjna Erasmus+ — ZZSP Zgierz`;
         }
       }
 

@@ -1,4 +1,4 @@
-LISTA ZDJĘĆ DO PREZENTACJI ERASMUS+ GRECJA 2026
+LISTA ZDJĘĆ DO PREZENTACJI — KRÓTKOTERMINOWA MOBILNOŚĆ EDUKACYJNA ERASMUS+
 Zgierski Zespół Szkół Ponadpodstawowych im. Jana Pawła II w Zgierzu
 =======================================================================
 
@@ -34,7 +34,7 @@ Dodatkowo w `index.html` wyszukaj komentarze `UZUPEŁNIJ`, aby wpisać:
 SEKCJA 1: PRAKTYKI ZAWODOWE (Slajdy 1–10)
 -----------------------------------------------------------------------
 
-Slajd 1 — Tytułowy (Mobilność zawodowa w Grecji):
+Slajd 1 — Tytułowy (Krótkoterminowa Mobilność Edukacyjna Erasmus+):
   - zdjecia/01-grupa-erasmus.jpg      (Zdjęcie grupowe 40 uczniów i opiekunów)
   - zdjecia/01-poseidon-palace.jpg    (Poseidon Palace przy Leptokarii)
 
